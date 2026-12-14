@@ -1,0 +1,54 @@
+---
+// Yeghnik antler-Y mark, inlined from F:\yeghnik-logo\svg\mark-gold.svg
+// `small` uses the optical small-size geometry (thicker stroke, solid node).
+interface Props {
+  size?: number;          // rendered height in px
+  color?: string;
+  small?: boolean;
+  draw?: boolean;         // one-time line-draw animation
+  class?: string;
+  label?: string;
+}
+const { size = 40, color = 'var(--gold)', small = false, draw = false, class: cls = '', label = 'Yeghnik' } = Astro.props;
+const width = Math.round((size * 76) / 118);
+---
+{small ? (
+  <svg class={`mark ${cls}`} viewBox="0 0 100 124" width={Math.round(size * 100 / 124)} height={size} role="img" aria-label={label}>
+    <g fill="none" stroke={color} stroke-width="11" stroke-linecap="square">
+      <path d="M17 24 L50 57 L83 24 M50 57 V118" />
+      <path d="M33 2.5 V40 M67 2.5 V40" stroke-linecap="butt" />
+    </g>
+    <rect x="42" y="49" width="16" height="16" fill={color} transform="rotate(45 50 57)" />
+  </svg>
+) : (
+  <svg class={`mark ${draw ? 'mark--draw' : ''} ${cls}`} viewBox="12 4 76 118" width={width} height={size} role="img" aria-label={label}>
+    <g fill="none" stroke={color} stroke-width="5" stroke-linecap="square">
+      <path pathLength="1" d="M45 52 L17 24" />
+      <path pathLength="1" d="M55 52 L83 24" />
+      <path pathLength="1" d="M50 118 V63" />
+      <path pathLength="1" d="M33 40 V5.5" stroke-linecap="butt" />
+      <path pathLength="1" d="M67 40 V5.5" stroke-linecap="butt" />
+    </g>
+    <rect class="mark__node" x="45.5" y="52.5" width="9" height="9" fill="none" stroke={color} stroke-width="3" transform="rotate(45 50 57)" />
+  </svg>
+)}
+
+<style>
+  .mark--draw path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: mark-draw 900ms cubic-bezier(0.6, 0, 0.2, 1) forwards;
+  }
+  .mark--draw path:nth-child(3) { animation-delay: 0ms; }
+  .mark--draw path:nth-child(1),
+  .mark--draw path:nth-child(2) { animation-delay: 350ms; }
+  .mark--draw path:nth-child(4),
+  .mark--draw path:nth-child(5) { animation-delay: 650ms; animation-duration: 600ms; }
+  .mark--draw .mark__node { opacity: 0; animation: node-in 300ms ease-out 300ms forwards; }
+  @keyframes mark-draw { to { stroke-dashoffset: 0; } }
+  @keyframes node-in { to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .mark--draw path { animation: none; stroke-dashoffset: 0; }
+    .mark--draw .mark__node { animation: none; opacity: 1; }
+  }
+</style>

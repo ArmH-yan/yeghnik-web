@@ -1,0 +1,255 @@
+// English is the source copy. hy.ts and ru.ts must keep the same shape.
+// Prices and durations are placeholders from STRATEGY.md: confirm before launch.
+
+const en = {
+  lang: 'en',
+  meta: {
+    title: 'YEGHNIK — Business Software & Systems',
+    description:
+      'Custom business systems, automation and integrations for growing companies. Warehouse, CRM, ERP and dashboards, built in Armenia. Fixed packages, you own the code.',
+  },
+  skip: 'Skip to content',
+  nav: {
+    solutions: 'Solutions',
+    work: 'Work',
+    pricing: 'Pricing',
+    process: 'Process',
+    about: 'About',
+    cta: 'Book a call',
+    menu: 'Menu',
+    close: 'Close',
+    language: 'Language',
+  },
+  hero: {
+    eyebrow: 'Business Software & Systems · Yerevan',
+    title: ['Every process.', '*One* system.'],
+    sub: 'Custom ERP, CRM, warehouse systems and automation for growing companies. Clear packages, a first working module in weeks, and the code is yours.',
+    cta: 'Book a 30-min call',
+    secondary: 'See packages & prices',
+    note: 'Free consultation · No commitment',
+    acronymLabel: 'Y·E·G·H·N·I·K',
+    acronym: [['Y', 'Your'], ['E', 'Enterprise'], ['G', 'Growth'], ['H', 'Hub'], ['N', 'Network'], ['I', 'Integration'], ['K', 'Key']],
+    acronymFor: 'for',
+    acronymSuffix: 'to success',
+    acronymNote: 'Also YEGHNIK (Եղնիկ): In Armenian, it stands for “deer”.',
+    stats: [
+      { label: 'Languages', value: 'hy · ru · en', note: 'interfaces and support' },
+      { label: 'Code ownership', value: '100%', note: 'full source at handover' },
+      { label: 'First working module', value: '2–4 wk', note: 'after discovery' },
+      { label: 'Studio', value: 'Yerevan', note: 'working worldwide' },
+    ],
+  },
+  ui: {
+    app: 'Warehouse',
+    nav: ['Overview', 'Stock', 'Movements', 'Orders', 'Reports'],
+    title: 'Stock movements',
+    filter: 'All warehouses',
+    kpis: [
+      { label: 'SKUs in stock', value: '1,284' },
+      { label: 'Moved today', value: '312' },
+      { label: 'Low stock', value: '7' },
+    ],
+    cols: ['Item', 'Warehouse', 'Qty', 'Status'],
+    rows: [
+      { item: 'Cement M400 · 50kg', wh: 'Yerevan-1', qty: '+120', status: 'Received' },
+      { item: 'Rebar Ø12 · 6m', wh: 'Yerevan-1', qty: '−48', status: 'Shipped' },
+      { item: 'Gypsum board 12.5mm', wh: 'Gyumri', qty: '−30', status: 'Shipped' },
+      { item: 'Tile adhesive · 25kg', wh: 'Yerevan-2', qty: '+200', status: 'Received' },
+      { item: 'Primer · 10L', wh: 'Yerevan-2', qty: '6', status: 'Low' },
+    ],
+    caption: 'Interface from our warehouse system',
+  },
+  problems: {
+    label: '01 — Sound familiar?',
+    title: 'Your business grew. Your tools *didn’t.*',
+    lead: 'Most companies we talk to run on spreadsheets, messengers and memory. It works until it doesn’t.',
+    items: [
+      'Stock in Excel never matches what’s on the shelf.',
+      'Orders arrive on WhatsApp, Telegram and phone, and some get lost.',
+      'Three programs hold the same data, and none of them agree.',
+      'You learn about problems at month-end, not when they happen.',
+      'One employee knows how everything works. When they’re away, it stops.',
+      'Reports take a day of copy-paste before every meeting.',
+    ],
+  },
+  services: {
+    label: '02 — What we build',
+    title: 'One studio for the systems your business *depends on.*',
+    lead: 'We start from the problem, not the technology, and build only what moves the work forward.',
+    items: [
+      {
+        id: 'operations',
+        title: 'Operations systems',
+        outcome: 'See every item, order and task in one place.',
+        examples: ['Warehouse & inventory (WMS)', 'CRM & sales pipeline', 'ERP modules', 'Staff, tasks & field work'],
+      },
+      {
+        id: 'automation',
+        title: 'Automation & integrations',
+        outcome: 'Stop typing the same data twice.',
+        examples: ['Payments & accounting links', 'APIs & data sync', 'Document generation', 'Notifications & reminders'],
+      },
+      {
+        id: 'data',
+        title: 'Data & dashboards',
+        outcome: 'Decide with today’s numbers, not last month’s.',
+        examples: ['Management dashboards', 'Automated reports', 'KPI tracking', 'Database design & migration'],
+      },
+      {
+        id: 'web',
+        title: 'Websites & portals',
+        outcome: 'A front door that works as hard as the back office.',
+        examples: ['Corporate websites', 'E-commerce', 'Customer portals', 'Booking & order forms'],
+      },
+    ],
+  },
+  work: {
+    label: '03 — Work',
+    title: 'Real software, not *slides.*',
+    lead: 'Every project below is a working system you can click through. Demo projects are labelled as such.',
+    demoTag: 'Demo project',
+    readCase: 'Read case study',
+    featured: {
+      title: 'Warehouse Management System',
+      summary:
+        'Multiple warehouses, incoming and outgoing goods, full stock history and role-based access, so stock on screen matches stock on the shelf.',
+      meta: ['Inventory', 'Audit trail', 'Reports'],
+    },
+    items: [
+      {
+        title: 'Construction Operations',
+        summary: 'Sites, crews, GPS-verified attendance, materials and photo reports from the field.',
+        meta: ['Field work', 'Mobile-first'],
+      },
+      {
+        title: 'CRM & Sales Pipeline',
+        summary: 'Leads, follow-ups, assignments and a sales dashboard the whole team actually uses.',
+        meta: ['Sales', 'Dashboards'],
+      },
+    ],
+  },
+  process: {
+    label: '04 — How we work',
+    title: 'Small steps. *Working software* at every one.',
+    lead: 'No six-month black box. You see and use real software from the pilot onward.',
+    deliverable: 'You get',
+    steps: [
+      { title: 'Discovery', time: '1–2 weeks', body: 'We map how work really flows today and where it breaks.', get: 'Scope, estimate, process map' },
+      { title: 'Pilot', time: '2–4 weeks', body: 'One process, fully working, used by your team.', get: 'A working module in production' },
+      { title: 'Build', time: 'In milestones', body: 'We extend the system step by step, with demos every milestone.', get: 'Fixed milestones, fixed payments' },
+      { title: 'Handover', time: '1 week', body: 'Training, documentation and full access, all in your hands.', get: 'Code, docs, admin access' },
+      { title: 'Care', time: 'Monthly', body: 'Backups, monitoring, fixes and improvements as you grow.', get: 'A team that stays' },
+    ],
+  },
+  packages: {
+    label: '05 — Packages',
+    title: 'Clear packages. Prices you can *see.*',
+    lead: 'Every business is different, but you shouldn’t need a meeting to know where you stand.',
+    from: 'from',
+    popular: 'Most chosen',
+    items: [
+      {
+        n: '01',
+        name: 'Business Digitization',
+        price: '$500',
+        for: 'For businesses taking their first step off paper.',
+        features: ['Website or customer portal', 'Basic database', 'Automated forms', 'Simple reporting', 'Basic integrations'],
+      },
+      {
+        n: '02',
+        name: 'Business Automation',
+        price: '$2,000',
+        for: 'For businesses with operations that already hurt.',
+        features: ['Custom management application', 'Workflow automation', 'API integrations', 'Roles & permissions', 'Operational dashboards'],
+      },
+      {
+        n: '03',
+        name: 'Enterprise Systems',
+        price: '$8,000',
+        for: 'For multi-location, multi-team operations.',
+        features: ['Multi-module ERP', 'Multiple locations', 'Advanced integrations', 'Data migration', 'Custom reporting'],
+      },
+    ],
+    care: {
+      title: 'Care plans after launch',
+      plans: [
+        { name: 'Basic', price: '$75', per: '/mo', body: 'Backups, monitoring, basic support' },
+        { name: 'Standard', price: '$150', per: '/mo', body: 'Plus bug fixes and assistance' },
+        { name: 'Advanced', price: '$300', per: '/mo', body: 'Priority support + development hours' },
+      ],
+    },
+    terms: 'Payment: 30% at start · 40% at milestone · 30% at acceptance.',
+    cta: 'Find the right package',
+  },
+  handover: {
+    label: '06 — Handover',
+    title: 'What you get when we’re *done.*',
+    lead: 'Many agencies keep the keys. We hand them over.',
+    items: [
+      { title: 'The source code', body: 'Custom code we write for you is yours, with no lock-in and no hostage situations.' },
+      { title: 'Documentation', body: 'How it works, how to deploy it, how to extend it. Written for humans.' },
+      { title: 'Full admin access', body: 'Servers, databases, domains and accounts registered to you.' },
+      { title: 'Backups that are tested', body: 'Automated backups with a restore we’ve actually tried.' },
+      { title: 'Team training', body: 'Your staff learn the system before go-live, not after.' },
+      { title: 'Standard technology', body: 'React, FastAPI, PostgreSQL. Any good developer can maintain it.' },
+    ],
+  },
+  demo: {
+    eyebrow: 'Try before you talk',
+    title: 'Click around a *real* warehouse system.',
+    body: 'Log in as a demo user. Move stock, create orders, open reports. No sign-up, no sales call.',
+    cta: 'Open live demo',
+    note: 'Demo data only',
+  },
+  about: {
+    label: '07 — About',
+    title: 'A small studio in Yerevan, built for *long* partnerships.',
+    body: 'You talk directly to the people who design and build your system. No account managers in between, no hand-offs to a team you never met.',
+    points: ['Direct contact with engineers', 'One stack we know deeply', 'We stay after launch'],
+    nameTitle: 'Why a deer?',
+    name: 'Եղնիկ (yeghnik) is Armenian for “deer”: calm, alert, careful through complex terrain. Our mark is its antlers drawn as a system: branches, a node, one structure.',
+  },
+  faq: {
+    label: '08 — Questions',
+    title: 'The things people ask before they *call.*',
+    items: [
+      { q: 'How much will my project cost?', a: 'Most projects fit one of the three packages above. For complex systems we start with a paid Discovery phase and give you a fixed estimate before any build begins. The Discovery fee is credited if you go ahead.' },
+      { q: 'How fast can we start using it?', a: 'The pilot puts one real, working process in your team’s hands in about 2–4 weeks. Everything after that is delivered in milestones you can see and test.' },
+      { q: 'Who owns the software?', a: 'You own the custom code we write for you. We keep the right to reuse our generic building blocks, such as login and permissions, which is part of why we can stay fast and affordable.' },
+      { q: 'What if you disappear?', a: 'You keep the code, the documentation and every password. It’s built on standard, popular technology, so any competent developer can pick it up.' },
+      { q: 'Do you work with businesses outside Armenia?', a: 'Yes. We work in English, Armenian and Russian, and everything from discovery calls to handover can happen remotely.' },
+      { q: 'Can you connect to the software we already use?', a: 'Usually, yes. Accounting, payments, e-commerce and messaging tools often have APIs. Connecting what you have is often cheaper than replacing it.' },
+    ],
+    fit: {
+      title: 'When we’re not the right fit',
+      items: [
+        'You need a simple 3-page site by Friday. A template builder will be cheaper.',
+        'You want the lowest price regardless of support. A freelancer may suit you better.',
+        'An off-the-shelf tool already solves your problem. We’ll tell you which one.',
+      ],
+    },
+  },
+  final: {
+    eyebrow: 'Start here',
+    title: 'Tell us how your business *works.*',
+    body: 'In 30 minutes we’ll show you what to automate first and what it would cost. No obligation.',
+    cta: 'Book a 30-min call',
+    alt: 'or write to',
+    email: 'hello@yeghnik.com',
+  },
+  footer: {
+    descriptor: 'Business Software & Systems',
+    tagline: 'Software built around how your business actually works.',
+    story: 'Եղնիկ (yeghnik): Armenian for “deer”. Antlers branch like systems: many processes, one structure.',
+    cols: [
+      { title: 'Studio', links: [['Work', '#work'], ['Process', '#process'], ['Pricing', '#pricing'], ['About', '#about']] },
+      { title: 'Solutions', links: [['Operations', '#operations'], ['Automation', '#automation'], ['Data', '#data'], ['Web', '#web']] },
+    ],
+    contact: 'Contact',
+    location: 'Yerevan, Armenia',
+    rights: 'All rights reserved.',
+  },
+};
+
+export default en;
+export type Dict = typeof en;

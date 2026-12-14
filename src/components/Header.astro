@@ -1,0 +1,122 @@
+---
+import Mark from './Mark.astro';
+import { languages, type Lang } from '../i18n';
+import type { Dict } from '../i18n/en';
+
+interface Props { lang: Lang; d: Dict; }
+const { lang, d } = Astro.props;
+const home = languages.find((l) => l.code === lang)!.href;
+const links: [string, string][] = [
+  [d.nav.solutions, '#solutions'],
+  [d.nav.work, '#work'],
+  [d.nav.pricing, '#pricing'],
+  [d.nav.process, '#process'],
+  [d.nav.about, '#about'],
+];
+---
+<header class="hdr" data-hdr>
+  <div class="wrap hdr__in">
+    <a class="hdr__brand" href={home} aria-label="YEGHNIK — home">
+      <Mark size={30} draw />
+      <span class="hdr__word">YEGHNIK</span>
+    </a>
+
+    <nav class="hdr__nav" aria-label="Primary">
+      {links.map(([label, href]) => <a href={href}>{label}</a>)}
+    </nav>
+
+    <div class="hdr__end">
+      <div class="lang" aria-label={d.nav.language}>
+        {languages.map((l) => (
+          <a href={l.href} hreflang={l.code} lang={l.code} aria-current={l.code === lang ? 'true' : undefined} title={l.name}>{l.short}</a>
+        ))}
+      </div>
+      <a class="btn btn--gold btn--sm hdr__cta" href="#start">{d.nav.cta}</a>
+      <button class="hdr__toggle" type="button" aria-expanded="false" aria-controls="mnav" data-open={d.nav.menu} data-close={d.nav.close}>
+        <span class="hdr__bars" aria-hidden="true"></span>
+        <span class="sr">{d.nav.menu}</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mnav" id="mnav" hidden>
+    <nav class="wrap" aria-label="Mobile">
+      {links.map(([label, href], i) => (
+        <a href={href}><span class="mono">0{i + 1}</span>{label}</a>
+      ))}
+      <a class="btn btn--gold" href="#start">{d.nav.cta} <span class="arrow" aria-hidden="true">→</span></a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .hdr {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(11, 13, 16, 0.8);
+    backdrop-filter: saturate(140%) blur(14px);
+    -webkit-backdrop-filter: saturate(140%) blur(14px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 200ms var(--ease);
+  }
+  .hdr.is-scrolled { border-bottom-color: var(--line-faint); }
+  .hdr__in { height: 72px; display: flex; align-items: center; gap: var(--s-4); }
+
+  .hdr__brand { display: flex; align-items: center; gap: 14px; }
+  .hdr__word { font-weight: 600; letter-spacing: 0.16em; font-size: 17px; }
+
+  .hdr__nav { display: flex; gap: 32px; margin-left: auto; font-size: var(--t-sm); }
+  .hdr__nav a { color: var(--slate); transition: color 200ms var(--ease); }
+  .hdr__nav a:hover { color: var(--paper); }
+
+  .hdr__end { display: flex; align-items: center; gap: var(--s-3); }
+
+  .lang { display: flex; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; }
+  .lang a { padding: 6px 7px; color: var(--slate); }
+  .lang a:hover { color: var(--paper); }
+  .lang a[aria-current] { color: var(--gold); }
+
+  .hdr__toggle { display: none; background: none; border: 0; width: 40px; height: 40px; cursor: pointer; color: var(--paper); position: relative; }
+  .hdr__bars, .hdr__bars::before { position: absolute; left: 10px; width: 20px; height: 1.5px; background: currentColor; transition: transform 200ms var(--ease); }
+  .hdr__bars { top: 16px; }
+  .hdr__bars::before { content: ''; left: 0; top: 7px; }
+  .hdr__toggle[aria-expanded='true'] .hdr__bars { transform: translateY(3.5px) rotate(45deg); }
+  .hdr__toggle[aria-expanded='true'] .hdr__bars::before { transform: translateY(-7px) rotate(-90deg); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+  /* header's backdrop-filter makes it the containing block, so size explicitly */
+  .mnav { position: absolute; top: 72px; left: 0; right: 0; height: calc(100dvh - 72px); overflow-y: auto; border-top: 1px solid var(--line-dark); background: var(--ink); }
+  .mnav nav { display: grid; padding-top: var(--s-2); padding-bottom: var(--s-4); }
+  .mnav a:not(.btn) { display: flex; gap: 16px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--line-dark); font-size: var(--t-xl); font-weight: 600; letter-spacing: -0.01em; }
+  .mnav a .mono { font-size: var(--t-xs); color: var(--gold); letter-spacing: 0.1em; }
+  .mnav .btn { margin-top: var(--s-4); justify-content: center; }
+
+  @media (max-width: 1040px) {
+    .hdr__nav { display: none; }
+    .hdr__end { margin-left: auto; }
+  }
+  @media (max-width: 640px) {
+    .hdr__cta { display: none; }
+    .hdr__toggle { display: block; }
+    .hdr__in { gap: var(--s-2); }
+    .lang a { padding: 6px 5px; }
+  }
+</style>
+
+<script>
+  const hdr = document.querySelector<HTMLElement>('[data-hdr]');
+  const btn = hdr?.querySelector<HTMLButtonElement>('.hdr__toggle');
+  const menu = document.getElementById('mnav');
+  const onScroll = () => hdr?.classList.toggle('is-scrolled', window.scrollY > 8);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  const setOpen = (open: boolean) => {
+    if (!btn || !menu) return;
+    btn.setAttribute('aria-expanded', String(open));
+    menu.hidden = !open;
+    document.body.style.overflow = open ? 'hidden' : '';
+  };
+  btn?.addEventListener('click', () => setOpen(btn.getAttribute('aria-expanded') !== 'true'));
+  menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+</script>

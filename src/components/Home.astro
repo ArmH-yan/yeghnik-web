@@ -1,0 +1,658 @@
+---
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import ProductUI from './ProductUI.astro';
+import Mark from './Mark.astro';
+import Rich from './Rich.astro';
+import { t, type Lang } from '../i18n';
+import { site } from '../site.config';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const d = t(lang);
+---
+<Header lang={lang} d={d} />
+
+<main id="main">
+  <!-- ───────────── HERO ───────────── -->
+  <section class="hero">
+    <div class="hero__glow" aria-hidden="true"></div>
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <span class="tag hero__tag">{d.hero.eyebrow}</span>
+        <h1 class="display hero__title">
+          {d.hero.title.map((line) => <span><Rich text={line} /></span>)}
+        </h1>
+        <p class="lead hero__sub">{d.hero.sub}</p>
+        <div class="hero__ctas">
+          <a class="btn btn--gold" href={site.bookingUrl}>{d.hero.cta} <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="#pricing">{d.hero.secondary}</a>
+        </div>
+        <p class="hero__note">{d.hero.note}</p>
+      </div>
+
+      <!-- YEGHNIK, opened as an acronym, over the outlined antler mark -->
+      <aside class="acr" aria-label="Your Enterprise Growth Hub for Network Integration Key to success">
+        <!-- Thin technical line drawing of the antler mark (hairline strokes, nodes, construction lines) -->
+        <svg class="acr__mark" viewBox="0 0 200 300" aria-hidden="true">
+          <g class="acr__guide">
+            <line x1="100" y1="0" x2="100" y2="300" />
+            <line x1="0" y1="140" x2="200" y2="140" />
+            <line x1="20" y1="40" x2="180" y2="40" />
+          </g>
+          <!-- drawn in order: stem grows up, arms branch out from the node, prongs rise -->
+          <g class="acr__lines">
+            <path pathLength="1" style="--d:0ms" d="M100 290 V156" />
+            <path pathLength="1" style="--d:500ms" d="M92 132 L28 68" />
+            <path pathLength="1" style="--d:500ms" d="M108 132 L172 68" />
+            <path pathLength="1" style="--d:850ms" d="M60 100 V18" />
+            <path pathLength="1" style="--d:850ms" d="M140 100 V18" />
+            <rect pathLength="1" style="--d:350ms" x="91" y="131" width="18" height="18" transform="rotate(45 100 140)" />
+          </g>
+          <g class="acr__nodes">
+            <circle cx="100" cy="290" r="2" /><circle cx="28" cy="68" r="2" /><circle cx="172" cy="68" r="2" />
+            <circle cx="60" cy="18" r="2" /><circle cx="140" cy="18" r="2" />
+            <circle cx="60" cy="100" r="1.4" /><circle cx="140" cy="100" r="1.4" />
+          </g>
+          <!-- data pulses travelling up the system -->
+          <g class="acr__pulses">
+            <circle r="1.8">
+              <animateMotion dur="5.5s" begin="2s" repeatCount="indefinite" path="M100 290 V140 L172 68" />
+              <animate attributeName="opacity" dur="5.5s" begin="2s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.08;0.5;0.62;1" />
+            </circle>
+            <circle r="1.8">
+              <animateMotion dur="5.5s" begin="4.75s" repeatCount="indefinite" path="M100 290 V140 L60 100 V18" />
+              <animate attributeName="opacity" dur="5.5s" begin="4.75s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.08;0.5;0.62;1" />
+            </circle>
+          </g>
+        </svg>
+        <p class="acr__label mono">{d.hero.acronymLabel}</p>
+        <ol class="acr__list">
+          {d.hero.acronym.map(([letter, word], i) => (
+            <>
+            {letter === 'K' && <li class="acr__amp" style="--i:6" aria-hidden="true"><span>&amp;</span></li>}
+            <li style={`--i:${letter === 'K' ? 7 : i}`}>
+              <span class="acr__l">{letter}</span><span class="acr__w">{word.slice(1)}</span>
+              {letter === 'K' && <span class="acr__suffix">{d.hero.acronymSuffix}</span>}
+              {letter === 'H' && <span class="acr__for">{d.hero.acronymFor}</span>}
+            </li>
+            </>
+          ))}
+        </ol>
+        <p class="acr__note serif">{d.hero.acronymNote}</p>
+      </aside>
+    </div>
+
+    <div class="wrap">
+      <dl class="stats">
+        {d.hero.stats.map((s) => (
+          <div class="stat">
+            <dt class="mono">{s.label}</dt>
+            <dd class="stat__v serif">{s.value}</dd>
+            <dd class="stat__n">{s.note}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <!-- ───────────── 01 PROBLEMS ───────────── -->
+  <section class="section">
+    <div class="wrap">
+      <div class="center-head reveal">
+        <p class="eyebrow">{d.problems.label}</p>
+        <h2 class="h2"><Rich text={d.problems.title} /></h2>
+        <p class="lead">{d.problems.lead}</p>
+      </div>
+      <ol class="problems">
+        {d.problems.items.map((p, i) => (
+          <li class="card reveal">
+            <span class="tag tag--gold">{String(i + 1).padStart(2, '0')}</span>
+            <p>{p}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ───────────── 02 SERVICES ───────────── -->
+  <section class="section" id="solutions">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-head__label eyebrow">{d.services.label}</p>
+        <div class="sec-head__body">
+          <h2 class="h2"><Rich text={d.services.title} /></h2>
+          <p class="lead">{d.services.lead}</p>
+        </div>
+      </div>
+      <div class="services">
+        {d.services.items.map((s, i) => (
+          <article class="svc card reveal" id={s.id}>
+            <span class="svc__n mono">0{i + 1}</span>
+            <h3 class="svc__t serif">{s.title}</h3>
+            <p class="svc__out">{s.outcome}</p>
+            <ul class="list-nodes svc__list">
+              {s.examples.map((e) => <li><span class="node"></span>{e}</li>)}
+            </ul>
+            <a class="svc__q" href={site.bookingUrl}>{d.nav.cta} <span aria-hidden="true">→</span></a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── 03 WORK ───────────── -->
+  <section class="section" id="work">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-head__label eyebrow">{d.work.label}</p>
+        <div class="sec-head__body">
+          <h2 class="h2"><Rich text={d.work.title} /></h2>
+          <p class="lead">{d.work.lead}</p>
+        </div>
+      </div>
+
+      <article class="case case--featured card reveal">
+        <div class="case__visual">
+          <ProductUI ui={d.ui} compact />
+        </div>
+        <div class="case__body">
+          <span class="tag"><span class="node"></span>{d.work.demoTag}</span>
+          <h3 class="case__title serif">{d.work.featured.title}</h3>
+          <p class="muted">{d.work.featured.summary}</p>
+          <ul class="case__meta mono">{d.work.featured.meta.map((m) => <li>{m}</li>)}</ul>
+          <a class="case__link" href={site.demoUrl}>{d.demo.cta} <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+
+      <div class="cases">
+        {d.work.items.map((c, i) => (
+          <article class="case card reveal">
+            <div class="case__visual case__visual--mini" aria-hidden="true">
+              {i === 0 ? (
+                <div class="mini">
+                  {[['A-14', '08:02', 92], ['B-03', '08:15', 64], ['C-21', '07:58', 100], ['A-09', '08:31', 40]].map(([code, time, p]) => (
+                    <div class="mini__row">
+                      <span class="mono">{code}</span>
+                      <span class="mini__bar"><span style={`width:${p}%`}></span></span>
+                      <span class="mono mini__t">{time}</span>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div class="kanban">
+                  {[3, 2, 4, 1].map((n, col) => (
+                    <div class="kanban__col">
+                      <span class="kanban__h"></span>
+                      {Array.from({ length: n }).map((_, k) => <span class:list={['kanban__card', { hot: col === 2 && k === 0 }]}></span>)}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+            <div class="case__body">
+              <span class="tag"><span class="node"></span>{d.work.demoTag}</span>
+              <h3 class="case__sub serif">{c.title}</h3>
+              <p class="muted">{c.summary}</p>
+              <ul class="case__meta mono">{c.meta.map((m) => <li>{m}</li>)}</ul>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── 04 PROCESS ───────────── -->
+  <section class="section" id="process">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-head__label eyebrow">{d.process.label}</p>
+        <div class="sec-head__body">
+          <h2 class="h2"><Rich text={d.process.title} /></h2>
+          <p class="lead">{d.process.lead}</p>
+        </div>
+      </div>
+      <ol class="steps">
+        {d.process.steps.map((s, i) => (
+          <li class="step reveal" style={`transition-delay:${i * 80}ms`}>
+            <div class="step__rail" aria-hidden="true">
+              <span class:list={['step__node', { 'step__node--on': i === 1 }]}></span>
+            </div>
+            <span class="step__n serif">0{i + 1}</span>
+            <h3 class="h3">{s.title}</h3>
+            <span class="step__time mono">{s.time}</span>
+            <p class="muted">{s.body}</p>
+            <p class="step__get"><span class="mono">{d.process.deliverable}</span>{s.get}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ───────────── 05 PACKAGES ───────────── -->
+  <section class="section" id="pricing">
+    <div class="wrap">
+      <div class="center-head reveal">
+        <p class="eyebrow">{d.packages.label}</p>
+        <h2 class="h2"><Rich text={d.packages.title} /></h2>
+        <p class="lead">{d.packages.lead}</p>
+      </div>
+
+      <div class="pkgs">
+        {d.packages.items.map((p, i) => (
+          <article class:list={['pkg card reveal', { 'pkg--hl': i === 1 }]}>
+            <div class="pkg__top">
+              <span class="mono pkg__n">{p.n}</span>
+              {i === 1 && <span class="pkg__badge mono">{d.packages.popular}</span>}
+            </div>
+            <h3 class="pkg__name serif">{p.name}</h3>
+            <p class="pkg__price"><span class="mono pkg__from">{d.packages.from}</span><span class="serif">{p.price}</span></p>
+            <p class="pkg__for">{p.for}</p>
+            <ul class="list-nodes pkg__list">
+              {p.features.map((f) => <li><span class="node"></span>{f}</li>)}
+            </ul>
+            <a class:list={['btn', i === 1 ? 'btn--gold' : 'btn--ghost', 'pkg__cta']} href={site.bookingUrl}>{d.packages.cta}</a>
+          </article>
+        ))}
+      </div>
+
+      <div class="care card reveal">
+        <h3 class="care__t serif">{d.packages.care.title}</h3>
+        <ul class="care__plans">
+          {d.packages.care.plans.map((c) => (
+            <li>
+              <span class="care__name">{c.name}</span>
+              <span class="care__price serif">{c.price}<small class="mono">{c.per}</small></span>
+              <span class="muted">{c.body}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="care__terms mono">{d.packages.terms}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── 06 HANDOVER ───────────── -->
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-head__label eyebrow">{d.handover.label}</p>
+        <div class="sec-head__body">
+          <h2 class="h2"><Rich text={d.handover.title} /></h2>
+          <p class="lead">{d.handover.lead}</p>
+        </div>
+      </div>
+      <ul class="handover">
+        {d.handover.items.map((h, i) => (
+          <li class="reveal">
+            <span class="handover__n serif">0{i + 1}</span>
+            <h3 class="h3">{h.title}</h3>
+            <p class="muted">{h.body}</p>
+          </li>
+        ))}
+      </ul>
+
+      <div class="demo card reveal">
+        <div class="demo__copy">
+          <p class="eyebrow">{d.demo.eyebrow}</p>
+          <h2 class="demo__title serif"><Rich text={d.demo.title} /></h2>
+          <p class="muted">{d.demo.body}</p>
+        </div>
+        <div class="demo__act">
+          <a class="btn btn--gold" href={site.demoUrl}>{d.demo.cta} <span class="arrow" aria-hidden="true">→</span></a>
+          <span class="mono demo__note">{d.demo.note}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── 07 ABOUT ───────────── -->
+  <section class="section" id="about">
+    <div class="wrap about">
+      <div class="about__copy reveal">
+        <p class="eyebrow">{d.about.label}</p>
+        <h2 class="h2"><Rich text={d.about.title} /></h2>
+        <p class="lead">{d.about.body}</p>
+        <ul class="list-nodes about__pts">
+          {d.about.points.map((p) => <li><span class="node node--solid"></span>{p}</li>)}
+        </ul>
+      </div>
+      <aside class="about__name card reveal">
+        <Mark size={132} />
+        <div>
+          <h3 class="about__q serif">{d.about.nameTitle}</h3>
+          <p class="muted">{d.about.name}</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ───────────── 08 FAQ ───────────── -->
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-head__label eyebrow">{d.faq.label}</p>
+        <div class="sec-head__body">
+          <h2 class="h2"><Rich text={d.faq.title} /></h2>
+        </div>
+      </div>
+      <div class="faq">
+        <div class="faq__list">
+          {d.faq.items.map((f, i) => (
+            <details class="qa" open={i === 0}>
+              <summary><span>{f.q}</span><span class="qa__icon" aria-hidden="true"></span></summary>
+              <p class="muted">{f.a}</p>
+            </details>
+          ))}
+        </div>
+        <aside class="fit card reveal">
+          <h3 class="fit__t serif">{d.faq.fit.title}</h3>
+          <ul class="list-nodes">
+            {d.faq.fit.items.map((f) => <li><span class="node"></span>{f}</li>)}
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── FINAL CTA ───────────── -->
+  <section class="section final" id="start">
+    <div class="final__glow" aria-hidden="true"></div>
+    <div class="wrap final__in reveal">
+      <Mark size={56} />
+      <p class="eyebrow">{d.final.eyebrow}</p>
+      <h2 class="display final__title"><Rich text={d.final.title} /></h2>
+      <p class="lead final__body">{d.final.body}</p>
+      <div class="final__ctas">
+        <a class="btn btn--gold" href={site.bookingUrl}>{d.final.cta} <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost" href={`mailto:${site.email}`}>{site.email}</a>
+      </div>
+      <p class="hero__note">{d.hero.note}</p>
+    </div>
+  </section>
+</main>
+
+<Footer lang={lang} d={d} />
+
+<style>
+  /* shared */
+  .center-head { display: grid; gap: var(--s-3); justify-items: center; text-align: center; max-width: 820px; margin: 0 auto var(--s-6); }
+  .center-head .lead { max-width: 36em; }
+  @media (max-width: 760px) { .center-head { margin-bottom: var(--s-5); } }
+
+  /* HERO */
+  .hero { position: relative; padding: var(--s-6) 0 0; overflow: hidden;
+    background: radial-gradient(45% 38% at 12% 42%, rgba(var(--steel-rgb), 0.075), transparent 100%); }
+  .hero__glow { position: absolute; inset: -20% -10% auto auto; width: 70vw; height: 90vh; pointer-events: none;
+    background: radial-gradient(closest-side, rgba(232, 184, 74, 0.08), transparent 70%); animation: glow-drift 14s ease-in-out infinite alternate; }
+  @keyframes glow-drift { from { transform: translate(0, 0) scale(1); opacity: 0.8; } to { transform: translate(-6%, 8%) scale(1.12); opacity: 1; } }
+  .hero__grid { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: center; }
+  .hero__copy { grid-column: 1 / span 7; display: grid; gap: var(--s-3); justify-items: start; padding-bottom: var(--s-6); }
+  .hero__tag { font-size: 10.5px; letter-spacing: 0.22em; }
+  .hero__title { display: grid; font-size: clamp(3rem, 6.6vw, 6rem); line-height: 0.98; margin-top: var(--s-1); }
+  .hero__title span { white-space: nowrap; animation: rise-in 900ms var(--ease) both; }
+  .hero__title span:nth-child(2) { animation-delay: 140ms; }
+  .hero__sub, .hero__ctas, .hero__note { animation: rise-in 800ms var(--ease) 300ms both; }
+  :global(:lang(hy)) .hero__title, :global(:lang(ru)) .hero__title { font-size: clamp(2.6rem, 5.2vw, 4.75rem); }
+  .hero__sub { max-width: 31em; font-size: 1.125rem; }
+  .hero__ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: var(--s-2); }
+  .hero__note { font-size: var(--t-xs); color: var(--slate); letter-spacing: 0.02em; }
+
+  .acr { grid-column: 9 / span 4; position: relative; padding: var(--s-4) 0 var(--s-6) var(--s-4); border-left: 1px solid var(--line-dark); }
+  .acr__mark { position: absolute; right: -96px; top: 50%; width: 300px; height: auto; transform: translateY(-50%); pointer-events: none; overflow: visible; }
+  .acr__guide line { vector-effect: non-scaling-stroke; stroke: rgba(237, 235, 230, 0.06); stroke-width: 1; stroke-dasharray: 2 6; }
+  .acr__lines path, .acr__lines rect { fill: none; stroke: rgba(232, 184, 74, 0.34); stroke-width: 0.7; stroke-linecap: square;
+    stroke-dasharray: 1; stroke-dashoffset: 1; animation: acr-draw 1.1s var(--ease) calc(var(--d) + 300ms) forwards; }
+  .acr__nodes circle { fill: var(--ink); stroke: rgba(232, 184, 74, 0.55); stroke-width: 0.7; opacity: 0; animation: fade-in 600ms ease-out 1.6s forwards; }
+  .acr__pulses circle { fill: var(--gold); opacity: 0; filter: drop-shadow(0 0 3px rgba(232, 184, 74, 0.9)); }
+  @keyframes acr-draw { to { stroke-dashoffset: 0; } }
+  @keyframes fade-in { to { opacity: 1; } }
+  @keyframes rise-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .acr__label { position: relative; font-size: 10.5px; letter-spacing: 0.28em; color: var(--steel); margin-bottom: var(--s-3); }
+  .acr__list { position: relative; display: grid; gap: 2px; }
+  .acr__list li { display: flex; align-items: baseline; gap: 0; font-family: var(--font-serif); font-weight: 300; font-size: 1.6rem; line-height: 1.3; letter-spacing: -0.01em; flex-wrap: wrap;
+    animation: rise-in 700ms var(--ease) calc(400ms + var(--i) * 80ms) both; }
+  .acr__list li.acr__amp { font-style: italic; color: var(--gold); }
+  /* "&": slow breathing glow with a faint sway */
+  .acr__amp span { display: inline-block; transform-origin: 50% 70%; animation: amp-breathe 5.5s ease-in-out 2.2s infinite; }
+  @keyframes amp-breathe {
+    0%, 100% { transform: rotate(0deg) translateY(0); text-shadow: 0 0 0 rgba(232, 184, 74, 0); }
+    50% { transform: rotate(-7deg) translateY(-1px); text-shadow: 0 0 14px rgba(232, 184, 74, 0.55), 0 0 30px rgba(var(--steel-rgb), 0.35); }
+  }
+  .acr:hover .acr__amp span { animation-duration: 2.2s; }
+  .acr__note { animation: rise-in 700ms var(--ease) 1.2s both; }
+  .acr__l { color: var(--gold); font-style: italic; padding-right: 0.04em; }
+  .acr__w { color: var(--paper); }
+  /* connector words: technical annotations (mono, tracked caps) led by a gold hairline */
+  .acr__for, .acr__suffix {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--font-mono); font-style: normal; font-weight: 400;
+    font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; line-height: 1;
+    color: var(--steel); white-space: nowrap;
+  }
+  .acr__for::before, .acr__suffix::before { content: ''; width: 22px; height: 1px; background: linear-gradient(90deg, rgba(232, 184, 74, 0.7), rgba(232, 184, 74, 0.15)); }
+  .acr__for { flex-basis: 100%; padding: 6px 0 8px 2px; }
+  .acr__suffix { margin-left: 16px; align-self: center; transform: translateY(2px); }
+  .acr__suffix::before { width: 28px; }
+  .acr__note { position: relative; margin-top: var(--s-3); font-style: italic; color: var(--gold); font-size: 1.05rem; }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; border-top: 1px solid var(--line-faint); }
+  .stat { padding: var(--s-4) var(--s-3) var(--s-4) 0; display: grid; gap: 6px; align-content: start; }
+  .stat + .stat { padding-left: var(--s-3); border-left: 1px solid var(--line-faint); }
+  .stat dt { font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--steel); }
+  .stat dd { margin: 0; }
+  .stat__v { font-size: clamp(2rem, 3.2vw, 2.75rem); line-height: 1.1; letter-spacing: -0.02em; }
+  .stat__n { font-size: var(--t-sm); color: var(--slate); }
+
+  @media (max-width: 1040px) {
+    .hero__copy { grid-column: 1 / -1; padding-bottom: var(--s-5); }
+    .acr { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--line-faint); padding: var(--s-4) 0 var(--s-5); }
+    .acr__list { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); grid-auto-flow: column; column-gap: var(--s-4); max-width: 600px; }
+    /* "to success" drops under Key, mirroring "for" under Hub, so both columns end on a connector */
+    .acr__suffix { flex-basis: 100%; margin-left: 0; padding: 6px 0 8px 2px; transform: none; }
+    .acr__suffix::before { width: 22px; }
+    .acr__mark { right: -30px; width: 230px; opacity: 0.85; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .stats .stat:nth-child(3) { border-left: 0; padding-left: 0; }
+    .stat:nth-child(n + 3) { border-top: 1px solid var(--line-faint); }
+  }
+  @media (max-width: 640px) {
+    .hero { padding-top: var(--s-5); }
+    .hero__title { display: block; }
+    .hero__title span { white-space: normal; }
+    .hero__title span:not(:last-child)::after { content: ' '; }
+    .acr__list li { font-size: 1.3rem; }
+    .acr__list { column-gap: var(--s-2); }
+    .acr__for, .acr__suffix { font-size: 9px; letter-spacing: 0.24em; gap: 8px; }
+    .acr__for::before, .acr__suffix::before { width: 16px; }
+    /* mark becomes a faint watermark behind the text on narrow screens */
+    .acr__mark { width: 190px; right: -60px; opacity: 0.4; }
+    .acr__guide { display: none; }
+    .stat { padding: var(--s-3) var(--s-2) var(--s-3) 0; }
+    .stat + .stat { padding-left: var(--s-2); }
+    .stats .stat:nth-child(3) { padding-left: 0; border-left: 0; }
+  }
+  @media (max-width: 400px) {
+    .acr__list li { font-size: 1.12rem; }
+  }
+
+  /* PROBLEMS */
+  .problems { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gutter); }
+  .problems li { padding: var(--s-4); display: grid; gap: var(--s-3); align-content: start; }
+  .problems p { font-family: var(--font-serif); font-weight: 300; font-size: 1.3rem; line-height: 1.4; letter-spacing: -0.01em; }
+  .problems .tag { justify-self: start; }
+  @media (max-width: 1040px) { .problems { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .problems { grid-template-columns: 1fr; } .problems li { padding: var(--s-3); } }
+
+  /* SERVICES */
+  .services { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gutter); }
+  .svc { padding: var(--s-4) var(--s-3) var(--s-3); display: flex; flex-direction: column; gap: var(--s-2); scroll-margin-top: 100px; transition: border-color 200ms var(--ease); }
+  .svc:hover { border-color: rgba(232, 184, 74, 0.35); }
+  .svc__n { color: var(--gold); font-size: var(--t-xs); letter-spacing: 0.1em; }
+  .svc__t { font-size: 1.5rem; line-height: 1.2; letter-spacing: -0.015em; }
+  .svc__out { color: var(--slate); font-size: var(--t-sm); line-height: 1.55; }
+  .svc__list { display: grid; gap: 10px; padding-top: var(--s-2); border-top: 1px solid var(--line-dark); font-size: var(--t-sm); flex: 1; }
+  .svc__q { margin-top: var(--s-2); color: var(--gold); font-size: var(--t-sm); font-weight: 500; }
+  .svc__q span { display: inline-block; transition: transform 200ms var(--ease); }
+  .svc__q:hover span { transform: translateX(4px); }
+  @media (max-width: 1040px) { .services { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .services { grid-template-columns: 1fr; } }
+
+  /* WORK */
+  .case { display: grid; gap: var(--s-3); align-content: start; padding: var(--s-2); }
+  .case__visual { background: var(--ink); border-radius: 10px; padding: var(--s-4); overflow: hidden; border: 1px solid var(--line-faint); }
+  .case__body { display: grid; gap: var(--s-2); justify-items: start; padding: var(--s-2) var(--s-3) var(--s-3); }
+  .case__title { font-size: clamp(1.8rem, 2.8vw, 2.5rem); letter-spacing: -0.02em; line-height: 1.1; }
+  .case__sub { font-size: 1.6rem; letter-spacing: -0.015em; line-height: 1.2; }
+  .case__meta { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--steel); }
+  .case__link { color: var(--gold); font-weight: 500; font-size: var(--t-sm); }
+  .case--featured { grid-template-columns: 7fr 5fr; gap: var(--s-4); align-items: center; margin-bottom: var(--gutter); }
+  .case--featured .case__body { padding: var(--s-3); }
+  .cases { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); }
+  .case__visual--mini { height: 220px; display: grid; align-items: center; }
+  @media (max-width: 900px) {
+    .case--featured, .cases { grid-template-columns: 1fr; }
+    .case__visual { padding: var(--s-2); }
+  }
+
+  .mini { display: grid; gap: 14px; color: var(--paper); font-size: 12px; }
+  .mini__row { display: grid; grid-template-columns: 48px 1fr 48px; gap: 16px; align-items: center; }
+  .mini__bar { height: 6px; background: var(--graphite-3); border-radius: 3px; overflow: hidden; }
+  .mini__bar span { display: block; height: 100%; background: var(--steel); opacity: 0.7; }
+  .mini__row:nth-child(3) .mini__bar span { background: var(--gold); }
+  .mini__t { color: var(--slate); text-align: right; }
+  .kanban { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; align-items: start; }
+  .kanban__col { display: grid; gap: 8px; }
+  .kanban__h { height: 6px; width: 60%; background: var(--steel); opacity: 0.5; margin-bottom: 6px; border-radius: 3px; }
+  .kanban__card { height: 34px; border: 1px solid var(--line-dark); background: var(--graphite); border-radius: 6px; }
+  .kanban__card.hot { border-color: var(--gold); }
+
+  /* PROCESS */
+  .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--gutter); }
+  .step { display: grid; gap: var(--s-2); align-content: start; }
+  .step__rail { position: relative; height: 24px; margin-bottom: var(--s-1); }
+  .step__rail::before { content: ''; position: absolute; left: 0; right: calc(-1 * var(--gutter)); top: 50%; height: 1px; background: var(--line-steel); }
+  .step:last-child .step__rail::before { right: 0; background: linear-gradient(90deg, var(--line-dark), transparent); }
+  .step__rail::after { content: ''; position: absolute; left: 0; right: calc(-1 * var(--gutter)); top: 50%; height: 1px; background: linear-gradient(90deg, var(--gold), rgba(232, 184, 74, 0.15));
+    transform: scaleX(0); transform-origin: left; transition: transform 900ms var(--ease) 200ms; }
+  .step:last-child .step__rail::after { right: 0; }
+  .step.is-in .step__rail::after { transform: scaleX(1); }
+  .step__node { position: absolute; left: 0; top: 50%; width: 12px; height: 12px; border: 1.5px solid var(--gold); background: var(--ink); transform: translate(0, -50%) rotate(45deg); }
+  .step__node--on { background: var(--gold); }
+  .step__n { color: var(--gold); font-size: 2.25rem; font-style: italic; line-height: 1; }
+  .step__time { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--steel); border: 1px solid var(--line-steel); border-radius: 999px; padding: 4px 10px; justify-self: start; }
+  .step .muted { font-size: var(--t-sm); }
+  .step__get { display: grid; gap: 4px; padding-top: var(--s-2); border-top: 1px solid var(--line-dark); font-size: var(--t-sm); font-weight: 500; }
+  .step__get .mono { font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
+  @media (max-width: 1040px) {
+    .steps { grid-template-columns: 1fr; gap: 0; }
+    .step { grid-template-columns: 24px 1fr; column-gap: var(--s-3); padding-bottom: var(--s-4); }
+    .step > :not(.step__rail) { grid-column: 2; }
+    .step__rail { grid-row: 1 / span 6; height: auto; margin: 0; }
+    .step__rail::before { left: 50%; right: auto; top: 6px; bottom: calc(-1 * var(--s-4)); width: 1px; height: auto; }
+    .step:last-child .step__rail::before { display: none; }
+    .step__rail::after { left: 50%; right: auto; top: 6px; bottom: calc(-1 * var(--s-4)); width: 1px; height: auto; transform: scaleY(0); transform-origin: top;
+      background: linear-gradient(180deg, var(--gold), rgba(232, 184, 74, 0.15)); }
+    .step:last-child .step__rail::after { display: none; }
+    .step.is-in .step__rail::after { transform: scaleY(1); }
+    .step__node { left: 50%; top: 6px; transform: translate(-50%, 0) rotate(45deg); }
+  }
+
+  /* PACKAGES */
+  .pkgs { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gutter); align-items: stretch; }
+  .pkg { display: flex; flex-direction: column; gap: var(--s-2); padding: var(--s-4); }
+  .pkg--hl { border-color: rgba(232, 184, 74, 0.55); background: linear-gradient(180deg, rgba(232, 184, 74, 0.07), var(--graphite) 45%); }
+  .pkg__top { display: flex; justify-content: space-between; align-items: center; min-height: 26px; }
+  .pkg__n { font-size: var(--t-xs); letter-spacing: 0.1em; color: var(--gold); }
+  .pkg__badge { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink); background: var(--gold); padding: 5px 10px; border-radius: 999px; }
+  .pkg__name { font-size: 1.6rem; letter-spacing: -0.015em; line-height: 1.2; }
+  .pkg__price { display: flex; align-items: baseline; gap: 10px; }
+  .pkg__price .serif { font-size: 3rem; letter-spacing: -0.03em; line-height: 1.1; }
+  .pkg__from { font-size: var(--t-xs); letter-spacing: 0.14em; text-transform: uppercase; color: var(--slate); }
+  .pkg__for { color: var(--slate); font-size: var(--t-sm); min-height: 3em; }
+  .pkg__list { display: grid; gap: 10px; padding: var(--s-3) 0; border-top: 1px solid var(--line-dark); font-size: var(--t-sm); flex: 1; }
+  .pkg__cta { justify-content: center; }
+
+  .care { margin-top: var(--gutter); padding: var(--s-4); display: grid; grid-template-columns: 3fr 9fr; gap: var(--s-3) var(--gutter); }
+  .care__t { font-size: 1.5rem; line-height: 1.2; }
+  .care__plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gutter); }
+  .care__plans li { display: grid; gap: 4px; }
+  .care__name { font-weight: 600; }
+  .care__price { font-size: 2rem; }
+  .care__price small { font-size: var(--t-xs); color: var(--slate); margin-left: 4px; }
+  .care__plans .muted { font-size: var(--t-sm); }
+  .care__terms { grid-column: 2; font-size: var(--t-xs); letter-spacing: 0.08em; color: var(--slate); }
+  @media (max-width: 1040px) {
+    .pkgs { grid-template-columns: 1fr; max-width: 560px; margin: 0 auto; }
+    .care { grid-template-columns: 1fr; }
+    .care__terms { grid-column: 1; }
+  }
+  @media (max-width: 640px) { .care__plans { grid-template-columns: 1fr; gap: var(--s-3); } .pkg, .care { padding: var(--s-3); } }
+
+  /* HANDOVER + DEMO */
+  .handover { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line-dark); }
+  .handover li { padding: var(--s-4) var(--s-4) var(--s-4) 0; border-bottom: 1px solid var(--line-dark); display: grid; gap: var(--s-1); align-content: start; }
+  .handover li:not(:nth-child(3n + 1)) { padding-left: var(--s-4); border-left: 1px solid var(--line-dark); }
+  .handover__n { color: var(--gold); font-style: italic; font-size: 1.6rem; line-height: 1; margin-bottom: var(--s-1); }
+  .handover .muted { font-size: var(--t-sm); }
+  @media (max-width: 900px) {
+    .handover { grid-template-columns: 1fr; }
+    .handover li, .handover li:not(:nth-child(3n + 1)) { padding: var(--s-3) 0; border-left: 0; }
+  }
+  .demo { margin-top: var(--s-6); padding: var(--s-5); display: grid; grid-template-columns: 8fr 4fr; gap: var(--s-4); align-items: end;
+    border-color: rgba(232, 184, 74, 0.3); background: radial-gradient(120% 140% at 100% 0%, rgba(232, 184, 74, 0.09), transparent 55%), var(--graphite); }
+  .demo__copy { display: grid; gap: var(--s-2); }
+  .demo__title { font-size: clamp(1.9rem, 3.2vw, 2.75rem); line-height: 1.1; letter-spacing: -0.02em; }
+  .demo__act { display: grid; gap: var(--s-2); justify-items: start; }
+  .demo__note { font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--slate); }
+  @media (max-width: 900px) { .demo { grid-template-columns: 1fr; padding: var(--s-4) var(--s-3); } }
+
+  /* ABOUT */
+  .about { display: grid; grid-template-columns: 7fr 5fr; gap: var(--s-6); align-items: center; }
+  .about__copy { display: grid; gap: var(--s-3); }
+  .about__pts { display: grid; gap: 12px; margin-top: var(--s-2); }
+  .about__name { display: grid; gap: var(--s-4); padding: var(--s-5); justify-items: start; }
+  .about__q { font-size: 1.75rem; font-style: italic; margin-bottom: var(--s-1); }
+  @media (max-width: 900px) {
+    .about { grid-template-columns: 1fr; gap: var(--s-5); }
+    .about__name { padding: var(--s-4) var(--s-3); grid-template-columns: auto 1fr; align-items: center; gap: var(--s-3); }
+    .about__name :global(svg) { width: 56px; height: auto; }
+  }
+
+  /* FAQ */
+  .faq { display: grid; grid-template-columns: 8fr 4fr; gap: var(--s-6); align-items: start; }
+  .faq__list { border-top: 1px solid var(--line-dark); }
+  .qa { border-bottom: 1px solid var(--line-dark); }
+  .qa summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: var(--s-3); padding: var(--s-3) 0; font-family: var(--font-serif); font-weight: 300; font-size: 1.35rem; letter-spacing: -0.01em; transition: color 200ms var(--ease); }
+  .qa summary::-webkit-details-marker { display: none; }
+  .qa summary:hover { color: var(--gold); }
+  .qa__icon { flex: none; width: 10px; height: 10px; margin-top: 0.5em; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); transition: transform 200ms var(--ease); }
+  .qa[open] .qa__icon { transform: rotate(-135deg); }
+  .qa p { padding: 0 var(--s-5) var(--s-3) 0; max-width: 46em; }
+  .fit { padding: var(--s-4); display: grid; gap: var(--s-3); position: sticky; top: 100px; }
+  .fit__t { font-size: 1.4rem; line-height: 1.25; }
+  .fit ul { display: grid; gap: 14px; font-size: var(--t-sm); color: var(--slate); }
+  @media (max-width: 900px) {
+    .faq { grid-template-columns: 1fr; gap: var(--s-5); }
+    .fit { position: static; }
+    .qa p { padding-right: 0; }
+  }
+
+  /* FINAL */
+  .final { overflow: hidden; text-align: center; }
+  .final__glow { position: absolute; left: 50%; bottom: -40%; width: 900px; height: 600px; transform: translateX(-50%); pointer-events: none;
+    background: radial-gradient(closest-side, rgba(232, 184, 74, 0.1), transparent 70%); }
+  .final__in { position: relative; display: grid; gap: var(--s-3); justify-items: center; }
+  .final__title { max-width: 14em; font-size: clamp(2.5rem, 5.4vw, 4.5rem); }
+  .final__body { max-width: 32em; }
+  .final__ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: var(--s-2); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .acr__lines path, .acr__lines rect { animation: none; stroke-dashoffset: 0; }
+    .acr__nodes circle { animation: none; opacity: 1; }
+    .acr__pulses { display: none; }
+    .acr__amp span { animation: none; }
+    .acr__list li, .acr__note, .hero__title span, .hero__sub, .hero__ctas, .hero__note, .hero__glow { animation: none; }
+    .step__rail::after { transition: none; }
+  }
+</style>

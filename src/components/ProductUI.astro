@@ -1,0 +1,117 @@
+---
+/*
+  STAND-IN for a real screenshot of the Yeghnik WMS.
+  Built in HTML so the hero isn't empty, using the same data a real screen would show.
+  TODO: replace with an actual AVIF/WebP screenshot of the WMS once it's polished
+  (see STRATEGY.md §5: every visual must be real work).
+*/
+import type { Dict } from '../i18n/en';
+import Mark from './Mark.astro';
+interface Props { ui: Dict['ui']; compact?: boolean; }
+const { ui, compact = false } = Astro.props;
+const statusClass = (i: number) => (['in', 'out', 'out', 'in', 'low'] as const)[i];
+const bars = [38, 52, 44, 70, 61, 84, 58, 76, 90, 66, 72, 95];
+---
+<figure class:list={['pui', { 'pui--compact': compact }]} aria-label={ui.caption}>
+  <div class="pui__win">
+    <aside class="pui__side" aria-hidden="true">
+      <div class="pui__app"><Mark size={14} small /> <span>{ui.app}</span></div>
+      <ul>
+        {ui.nav.map((n, i) => <li class:list={{ on: i === 2 }}><span class="pui__dot"></span>{n}</li>)}
+      </ul>
+    </aside>
+
+    <div class="pui__main">
+      <div class="pui__top">
+        <strong>{ui.title}</strong>
+        <span class="pui__filter mono">{ui.filter} ▾</span>
+      </div>
+
+      <div class="pui__kpis">
+        {ui.kpis.map((k, i) => (
+          <div class="pui__kpi">
+            <span class="pui__kl">{k.label}</span>
+            <span class:list={['pui__kv mono', { warn: i === 2 }]}>{k.value}</span>
+          </div>
+        ))}
+      </div>
+
+      {!compact && (
+        <div class="pui__chart" aria-hidden="true">
+          {bars.map((h) => <span style={`height:${h}%`}></span>)}
+        </div>
+      )}
+
+      <table class="pui__table">
+        <thead><tr>{ui.cols.map((c) => <th>{c}</th>)}</tr></thead>
+        <tbody>
+          {ui.rows.map((r, i) => (
+            <tr>
+              <td>{r.item}</td>
+              <td class="mono">{r.wh}</td>
+              <td class:list={['mono num', statusClass(i)]}>{r.qty}</td>
+              <td><span class:list={['pill', statusClass(i)]}>{r.status}</span></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</figure>
+
+<style>
+  .pui { margin: 0; font-family: var(--font-sans); color: var(--paper); }
+  .pui__win {
+    display: grid; grid-template-columns: 172px 1fr;
+    background: var(--graphite-2);
+    border: 1px solid var(--line-dark);
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.6);
+    font-size: 12.5px;
+  }
+  .pui__side { border-right: 1px solid var(--line-dark); padding: 18px 14px; background: #161a21; }
+  .pui__app { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: 0.04em; margin-bottom: 22px; }
+  .pui__side ul { display: grid; gap: 2px; }
+  .pui__side li { display: flex; align-items: center; gap: 10px; padding: 8px 10px; color: var(--slate); border-radius: 2px; }
+  .pui__side li.on { background: var(--graphite-3); color: var(--paper); }
+  .pui__dot { width: 5px; height: 5px; transform: rotate(45deg); border: 1px solid currentColor; }
+  .pui__side li.on .pui__dot { background: var(--gold); border-color: var(--gold); }
+
+  .pui__main { padding: 18px 22px 8px; min-width: 0; }
+  .pui__top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .pui__top strong { font-size: 15px; font-weight: 600; }
+  .pui__filter { font-size: 11px; color: var(--slate); border: 1px solid var(--line-dark); padding: 5px 9px; }
+
+  .pui__kpis { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line-dark); margin-bottom: 16px; }
+  .pui__kpi { padding: 12px 14px; display: grid; gap: 4px; }
+  .pui__kpi + .pui__kpi { border-left: 1px solid var(--line-dark); }
+  .pui__kl { color: var(--slate); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pui__kv { font-size: 20px; }
+  .pui__kv.warn { color: var(--gold); }
+
+  .pui__chart { height: 64px; display: flex; align-items: flex-end; gap: 6px; padding-bottom: 12px; margin-bottom: 8px; border-bottom: 1px solid var(--line-dark); }
+  .pui__chart span { flex: 1; background: var(--graphite-3); }
+  .pui__chart span:last-child { background: var(--gold); }
+
+  .pui__table { width: 100%; border-collapse: collapse; }
+  .pui__table th { text-align: left; font-weight: 500; color: var(--slate); font-size: 11px; padding: 8px 8px 8px 0; border-bottom: 1px solid var(--line-dark); white-space: nowrap; }
+  .pui__table td { padding: 9px 8px 9px 0; border-bottom: 1px solid var(--line-dark); white-space: nowrap; }
+  .pui__table tr:last-child td { border-bottom: 0; }
+  .pui__table td:first-child { max-width: 190px; overflow: hidden; text-overflow: ellipsis; }
+  .num.in { color: #8fc79a; }
+  .num.out { color: var(--paper); }
+  .num.low { color: var(--gold); }
+  .pill { font-size: 10.5px; padding: 3px 7px; border: 1px solid var(--line-dark); color: var(--slate); }
+  .pill.low { color: var(--gold); border-color: rgba(232, 184, 74, 0.4); }
+
+  .pui--compact .pui__win { grid-template-columns: 1fr; }
+  .pui--compact .pui__side { display: none; }
+
+  @media (max-width: 640px) {
+    .pui__win { grid-template-columns: 1fr; }
+    .pui__side { display: none; }
+    .pui__table th:nth-child(2), .pui__table td:nth-child(2) { display: none; }
+    .pui__main { padding: 14px 14px 4px; }
+  }
+</style>

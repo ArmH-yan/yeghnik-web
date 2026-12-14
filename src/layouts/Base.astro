@@ -1,0 +1,81 @@
+---
+import '../styles/global.css';
+import { languages, type Lang } from '../i18n';
+import type { Dict } from '../i18n/en';
+
+interface Props { lang: Lang; d: Dict; }
+const { lang, d } = Astro.props;
+const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
+const self = languages.find((l) => l.code === lang)!;
+const ogLocale = { en: 'en_US', hy: 'hy_AM', ru: 'ru_RU' }[lang];
+---
+<!doctype html>
+<html lang={lang} class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{d.meta.title}</title>
+    <meta name="description" content={d.meta.description} />
+    <meta name="theme-color" content="#12161C" />
+    <link rel="canonical" href={`${site}${self.href}`} />
+    {languages.map((l) => <link rel="alternate" hreflang={l.code} href={`${site}${l.href}`} />)}
+    <link rel="alternate" hreflang="x-default" href={`${site}/`} />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={d.meta.title} />
+    <meta property="og:description" content={d.meta.description} />
+    <meta property="og:image" content={`${site}/brand/og-image.png`} />
+    <meta property="og:locale" content={ogLocale} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script is:inline>document.documentElement.classList.remove('no-js');</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">{d.skip}</a>
+    <slot />
+    <script>
+      // One-time reveal on scroll; siblings in the same grid get a small stagger
+      const els = document.querySelectorAll<HTMLElement>('.reveal');
+      els.forEach((el) => {
+        if (el.style.transitionDelay) return;
+        const sibs = Array.from(el.parentElement?.children ?? []).filter((c) => c.classList.contains('reveal'));
+        const i = sibs.indexOf(el);
+        if (sibs.length > 1 && i > 0) el.style.transitionDelay = `${Math.min(i, 6) * 70}ms`;
+      });
+
+      // Cursor spotlight on cards (fine pointers only)
+      if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        document.addEventListener('pointermove', (e) => {
+          const card = (e.target as Element | null)?.closest?.<HTMLElement>('.card');
+          if (!card) return;
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+          card.style.setProperty('--my', `${e.clientY - r.top}px`);
+        }, { passive: true });
+      }
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (e.isIntersecting) {
+                e.target.classList.add('is-in');
+                io.unobserve(e.target);
+                // drop the stagger once revealed so hover transitions stay instant
+                const t = e.target as HTMLElement;
+                if (t.style.transitionDelay && !t.classList.contains('step')) setTimeout(() => (t.style.transitionDelay = ''), 1400);
+              }
+            }
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+        );
+        els.forEach((el) => io.observe(el));
+      } else {
+        els.forEach((el) => el.classList.add('is-in'));
+      }
+    </script>
+  </body>
+</html>

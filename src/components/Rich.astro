@@ -1,0 +1,6 @@
+---
+// Renders copy with *accent* markers: the starred words become gold italics.
+interface Props { text: string; }
+const parts = Astro.props.text.split(/\*(.+?)\*/);
+---
+{parts.map((p, i) => (i % 2 ? <em>{p}</em> : p))}

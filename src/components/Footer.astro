@@ -1,0 +1,79 @@
+---
+import Mark from './Mark.astro';
+import { languages, type Lang } from '../i18n';
+import type { Dict } from '../i18n/en';
+import { site } from '../site.config';
+
+interface Props { lang: Lang; d: Dict; }
+const { lang, d } = Astro.props;
+const year = new Date().getFullYear();
+---
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr__top">
+      <div class="ftr__brand">
+        <div class="ftr__lockup">
+          <Mark size={52} />
+          <span class="ftr__rule" aria-hidden="true"></span>
+          <div>
+            <span class="ftr__word">YEGHNIK</span>
+            <span class="ftr__desc mono">{d.footer.descriptor}</span>
+          </div>
+        </div>
+        <p class="ftr__tag">{d.footer.tagline}</p>
+      </div>
+
+      {d.footer.cols.map((c) => (
+        <nav class="ftr__col" aria-label={c.title}>
+          <p class="ftr__h mono">{c.title}</p>
+          <ul>{c.links.map(([label, href]) => <li><a href={href}>{label}</a></li>)}</ul>
+        </nav>
+      ))}
+
+      <div class="ftr__col">
+        <p class="ftr__h mono">{d.footer.contact}</p>
+        <ul>
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li class="ftr__muted">{d.footer.location}</li>
+          {site.social.map((s) => <li><a href={s.href}>{s.label}</a></li>)}
+        </ul>
+      </div>
+    </div>
+
+    <p class="ftr__story"><span class="node node--solid"></span>{d.footer.story}</p>
+
+    <div class="ftr__bottom mono">
+      <span>© {year} YEGHNIK. {d.footer.rights}</span>
+      <span class="ftr__langs">
+        {languages.map((l) => (
+          <a href={l.href} hreflang={l.code} aria-current={l.code === lang ? 'true' : undefined}>{l.short}</a>
+        ))}
+      </span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .ftr { background: linear-gradient(180deg, var(--ink), var(--steel-deep)); border-top: 1px solid var(--line-faint); padding: var(--s-6) 0 var(--s-4); font-size: var(--t-sm); }
+  .ftr__top { display: grid; grid-template-columns: 5fr 2fr 2fr 3fr; gap: var(--s-4) var(--gutter); }
+  .ftr__brand { display: grid; gap: var(--s-3); align-content: start; }
+  .ftr__lockup { display: flex; align-items: center; gap: 20px; }
+  .ftr__rule { width: 1px; height: 52px; background: var(--slate); opacity: 0.5; }
+  .ftr__word { display: block; font-weight: 600; font-size: 24px; letter-spacing: 0.16em; line-height: 1.1; }
+  .ftr__desc { display: block; margin-top: 6px; font-size: 10.5px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--steel); }
+  .ftr__tag { color: var(--slate); max-width: 26em; }
+  .ftr__h { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: var(--s-2); }
+  .ftr__col ul { display: grid; gap: 10px; }
+  .ftr__col a { color: var(--paper); transition: color 200ms var(--ease); }
+  .ftr__col a:hover { color: var(--gold); }
+  .ftr__muted { color: var(--slate); }
+  .ftr__story { display: flex; gap: 14px; align-items: baseline; margin-top: var(--s-6); padding-top: var(--s-3); border-top: 1px solid var(--line-dark); color: var(--slate); }
+  .ftr__story .node { transform: rotate(45deg) translateY(-2px); }
+  .ftr__bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-3); font-size: 11px; letter-spacing: 0.1em; color: var(--slate); }
+  .ftr__langs { display: flex; gap: 16px; }
+  .ftr__langs a:hover, .ftr__langs a[aria-current] { color: var(--gold); }
+  @media (max-width: 900px) {
+    .ftr__top { grid-template-columns: 1fr 1fr; }
+    .ftr__brand { grid-column: 1 / -1; }
+  }
+</style>
