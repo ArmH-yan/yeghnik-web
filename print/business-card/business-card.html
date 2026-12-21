@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>YEGHNIK — Business card template</title>
+<!--
+  YEGHNIK business card template
+  ─────────────────────────────
+  Trim 85 × 55 mm · bleed 3 mm (page 91 × 61 mm) · safe zone 4 mm inside trim.
+  EDIT: change the text marked "EDIT" below, then re-export (see README.md).
+  Open in a browser to preview; add ?guides to the URL to see trim / safe lines.
+-->
+<style>
+  @font-face { font-family: 'Literata'; font-weight: 300; font-style: normal; src: url(fonts/literata-latin-300-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'Literata'; font-weight: 300; font-style: italic; src: url(fonts/literata-latin-300-italic.woff2) format('woff2'); }
+  @font-face { font-family: 'Noto Serif Armenian'; font-weight: 300; src: url(fonts/noto-serif-armenian-armenian-300-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'Space Grotesk'; font-weight: 400; src: url(fonts/space-grotesk-latin-400-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'Space Grotesk'; font-weight: 600; src: url(fonts/space-grotesk-latin-600-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'JetBrains Mono'; font-weight: 400; src: url(fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2'); }
+
+  :root {
+    --ink: #0b0d10; --graphite: #12161c; --paper: #edebe6; --gold: #e8b84a;
+    --steel: #8b9bb3; --steel-deep: #121925; --slate: #9aa3af;
+    --serif: 'Literata', 'Noto Serif Armenian', Georgia, serif;
+    --sans: 'Space Grotesk', system-ui, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+    --bleed: 3mm; --safe: 4mm;
+  }
+  @page { size: 91mm 61mm; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #050608; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; color: var(--paper); font-family: var(--sans); }
+
+  /* one card = one page, including bleed */
+  .card { position: relative; width: 91mm; height: 61mm; overflow: hidden; page-break-after: always; break-after: page; }
+  .card:last-child { page-break-after: auto; break-after: auto; }
+  /* the live area: trim box minus the safe margin */
+  .live { position: absolute; inset: calc(var(--bleed) + var(--safe)); }
+
+  .mono { font-family: var(--mono); text-transform: uppercase; }
+
+  /* ── FRONT ─────────────────────────────────────── */
+  .front { background:
+      radial-gradient(42mm 30mm at 18mm 50mm, rgba(139, 155, 179, 0.13), transparent 100%),
+      radial-gradient(40mm 34mm at 78mm 12mm, rgba(232, 184, 74, 0.07), transparent 100%),
+      var(--ink); }
+  .front .lines { position: absolute; right: -2mm; top: 2mm; width: 44mm; height: 66mm; }
+  .front .lines .guide line { stroke: rgba(237, 235, 230, 0.07); stroke-width: 0.6; stroke-dasharray: 2 6; }
+  .front .lines .draw path, .front .lines .draw rect { fill: none; stroke: rgba(232, 184, 74, 0.42); stroke-width: 0.9; stroke-linecap: square; }
+  .front .lines circle { fill: var(--ink); stroke: rgba(232, 184, 74, 0.7); stroke-width: 0.9; }
+  .front .lines circle.on { fill: var(--gold); stroke: none; }
+
+  .lockup { display: flex; align-items: center; gap: 2.6mm; }
+  .lockup svg { width: 4.6mm; height: auto; }
+  .word { font-weight: 600; font-size: 9.2pt; letter-spacing: 0.18em; line-height: 1; }
+  .desc { margin-top: 2.2mm; font-size: 4.4pt; letter-spacing: 0.3em; color: var(--steel); }
+
+  .claim { position: absolute; left: 0; bottom: 4.6mm; font-family: var(--serif); font-weight: 300; font-size: 12.5pt; line-height: 1.08; letter-spacing: -0.02em; }
+  .claim em { font-style: italic; color: var(--gold); }
+  .acro { position: absolute; left: 0; bottom: 0; display: flex; align-items: center; gap: 2mm; font-size: 4.2pt; letter-spacing: 0.32em; color: var(--steel); }
+  .acro::before { content: ''; width: 5mm; height: 0.2mm; background: linear-gradient(90deg, rgba(232, 184, 74, 0.8), rgba(232, 184, 74, 0.15)); }
+
+  /* ── BACK ──────────────────────────────────────── */
+  .back { background:
+      radial-gradient(50mm 30mm at 85mm 58mm, rgba(139, 155, 179, 0.1), transparent 100%),
+      linear-gradient(180deg, var(--ink), var(--steel-deep)); }
+  .back .corner { position: absolute; right: 0; top: 0; width: 2.6mm; height: auto; opacity: 0.9; }
+  .name { font-family: var(--serif); font-weight: 300; font-size: 13pt; line-height: 1.05; letter-spacing: -0.015em; }
+  .name em { font-style: italic; color: var(--gold); }
+  .role { margin-top: 1.8mm; display: flex; align-items: center; gap: 1.8mm; font-size: 4.4pt; letter-spacing: 0.28em; color: var(--steel); }
+  .role::before { content: ''; width: 4mm; height: 0.2mm; background: linear-gradient(90deg, rgba(232, 184, 74, 0.8), rgba(232, 184, 74, 0.15)); }
+
+  .contacts { position: absolute; left: 0; bottom: 0; display: grid; gap: 1.45mm; font-size: 6.4pt; line-height: 1.2; }
+  .contacts li { list-style: none; display: grid; grid-template-columns: 5.2mm auto; align-items: center; }
+  .contacts .k { display: flex; align-items: center; gap: 1.2mm; font-family: var(--mono); font-size: 4.2pt; letter-spacing: 0.1em; color: var(--steel); }
+  .contacts .k::before { content: ''; width: 1mm; height: 1mm; border: 0.18mm solid var(--gold); transform: rotate(45deg); flex: none; }
+  .contacts li:first-child .k::before { background: var(--gold); }
+
+  /* QR placeholder: replace the .qr contents with a real QR (SVG / PNG), keep the size */
+  .qr { position: absolute; right: 0; bottom: 3.8mm; width: 13mm; height: 13mm; display: grid; place-items: center;
+        border: 0.15mm dashed rgba(139, 155, 179, 0.45); border-radius: 0.8mm; font-family: var(--mono); font-size: 3.6pt; letter-spacing: 0.2em; color: var(--steel); }
+  .qr img, .qr svg { width: 100%; height: 100%; }
+  .deer { position: absolute; right: 0; bottom: 0; font-family: var(--serif); font-style: italic; font-weight: 300; font-size: 5.4pt; color: var(--gold); white-space: nowrap; }
+  .deer .hy { font-style: normal; }
+
+  /* ── SCREEN PREVIEW ────────────────────────────── */
+  @media screen {
+    body { display: flex; flex-wrap: wrap; gap: 14mm; justify-content: center; align-items: center; min-height: 100vh; padding: 14mm; }
+    .card { box-shadow: 0 6mm 16mm -6mm rgba(0, 0, 0, 0.8); zoom: 2.4; }
+    /* ?side=front | back : one card cropped at trim, used for PNG export */
+    body.solo { padding: 0; gap: 0; min-height: 0; display: block; }
+    body.solo .card { zoom: 1; box-shadow: none; margin: calc(-1 * var(--bleed)); }
+    body.solo .wrapper { width: 85mm; height: 55mm; overflow: hidden; }
+  }
+  body.guides .card::before, body.guides .card::after { content: ''; position: absolute; z-index: 9; pointer-events: none; }
+  body.guides .card::before { inset: var(--bleed); outline: 0.15mm solid rgba(255, 80, 80, 0.8); }
+  body.guides .card::after { inset: calc(var(--bleed) + var(--safe)); outline: 0.15mm dashed rgba(80, 200, 255, 0.8); }
+</style>
+</head>
+<body>
+
+<!-- ═════════════ FRONT ═════════════ -->
+<section class="card front">
+  <!-- thin technical line drawing of the antler mark (from the website hero) -->
+  <svg class="lines" viewBox="0 0 200 300" aria-hidden="true">
+    <g class="guide">
+      <line x1="100" y1="0" x2="100" y2="300" /><line x1="0" y1="140" x2="200" y2="140" /><line x1="20" y1="40" x2="180" y2="40" />
+    </g>
+    <g class="draw">
+      <path d="M100 300 V156" /><path d="M92 132 L28 68" /><path d="M108 132 L172 68" />
+      <path d="M60 100 V18" /><path d="M140 100 V18" />
+      <rect x="91" y="131" width="18" height="18" transform="rotate(45 100 140)" />
+    </g>
+    <circle cx="28" cy="68" r="2.4" /><circle cx="172" cy="68" r="2.4" class="on" />
+    <circle cx="60" cy="18" r="2.4" /><circle cx="140" cy="18" r="2.4" />
+    <circle cx="60" cy="100" r="1.6" /><circle cx="140" cy="100" r="1.6" />
+  </svg>
+
+  <div class="live">
+    <div class="lockup">
+      <svg viewBox="12 4 76 118" aria-hidden="true"><g fill="none" stroke="#E8B84A" stroke-width="5" stroke-linecap="square"><path d="M17 24 L45 52 M55 52 L83 24 M50 63 V118"/><path d="M33 5.5 V40 M67 5.5 V40" stroke-linecap="butt"/></g><rect x="45.5" y="52.5" width="9" height="9" fill="none" stroke="#E8B84A" stroke-width="3" transform="rotate(45 50 57)"/></svg>
+      <span class="word">YEGHNIK</span>
+    </div>
+    <p class="desc mono">Business software &amp; systems</p>
+
+    <p class="claim">Every process.<br><em>One</em> system.</p>
+    <p class="acro mono">Y·E·G·H·N·I·K</p>
+  </div>
+</section>
+
+<!-- ═════════════ BACK ═════════════ -->
+<section class="card back">
+  <div class="live">
+    <svg class="corner" viewBox="12 4 76 118" aria-hidden="true"><g fill="none" stroke="#E8B84A" stroke-width="5" stroke-linecap="square"><path d="M17 24 L45 52 M55 52 L83 24 M50 63 V118"/><path d="M33 5.5 V40 M67 5.5 V40" stroke-linecap="butt"/></g><rect x="45.5" y="52.5" width="9" height="9" fill="none" stroke="#E8B84A" stroke-width="3" transform="rotate(45 50 57)"/></svg>
+
+    <!-- EDIT: name (wrap one word in <em> for the gold italic accent) and role -->
+    <h1 class="name">Name <em>Surname</em></h1>
+    <p class="role mono">Founder · Solutions architect</p>
+
+    <!-- EDIT: contact details -->
+    <ul class="contacts">
+      <li><span class="k">T</span><span>+374 00 000 000</span></li>
+      <li><span class="k">E</span><span>hello@yeghnik.com</span></li>
+      <li><span class="k">W</span><span>yeghnik.com</span></li>
+      <li><span class="k">A</span><span>Yerevan, Armenia</span></li>
+    </ul>
+
+    <!-- EDIT: drop a QR code (to yeghnik.com or a vCard) in here, or delete this block -->
+    <div class="qr">QR</div>
+    <p class="deer"><span class="hy">Եղնիկ</span> — deer</p>
+  </div>
+</section>
+
+<script>
+  const q = new URLSearchParams(location.search);
+  if (q.has('guides')) document.body.classList.add('guides');
+  const side = q.get('side');
+  if (side) {
+    document.body.classList.add('solo');
+    document.querySelectorAll('.card').forEach((c) => {
+      if (!c.classList.contains(side)) c.remove();
+      else { const w = document.createElement('div'); w.className = 'wrapper'; c.before(w); w.append(c); }
+    });
+  }
+</script>
+</body>
+</html>
