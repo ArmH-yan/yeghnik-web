@@ -51,10 +51,11 @@ const year = new Date().getFullYear();
       </span>
     </div>
   </div>
+  <p class="ftr__mono" aria-hidden="true">YEGHNIK</p>
 </footer>
 
 <style>
-  .ftr { background: linear-gradient(180deg, var(--ink), var(--steel-deep)); border-top: 1px solid var(--line-faint); padding: var(--s-6) 0 var(--s-4); font-size: var(--t-sm); }
+  .ftr { position: relative; overflow: hidden; background: linear-gradient(180deg, var(--ink), var(--steel-deep)); border-top: 1px solid var(--line-faint); padding: var(--s-6) 0 0; font-size: var(--t-sm); }
   .ftr__top { display: grid; grid-template-columns: 5fr 2fr 2fr 3fr; gap: var(--s-4) var(--gutter); }
   .ftr__brand { display: grid; gap: var(--s-3); align-content: start; }
   .ftr__lockup { display: flex; align-items: center; gap: 20px; }
@@ -69,6 +70,11 @@ const year = new Date().getFullYear();
   .ftr__muted { color: var(--slate); }
   .ftr__story { display: flex; gap: 14px; align-items: baseline; margin-top: var(--s-6); padding-top: var(--s-3); border-top: 1px solid var(--line-dark); color: var(--slate); }
   .ftr__story .node { transform: rotate(45deg) translateY(-2px); }
+  /* monolith: the wordmark set huge and cut off by the page edge, like a slab half-buried in sand */
+  .ftr__mono { margin: var(--s-5) 0 0; text-align: center; font-weight: 600; line-height: 0.74; letter-spacing: 0.02em; white-space: nowrap;
+    font-size: clamp(4.5rem, 20.5vw, 21rem); height: 0.56em; overflow: hidden; user-select: none;
+    color: transparent; -webkit-text-stroke: 1px rgba(214, 191, 152, 0.16);
+    background: linear-gradient(180deg, rgba(214, 191, 152, 0.07), transparent 85%); -webkit-background-clip: text; background-clip: text; }
   .ftr__bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-3); font-size: 11px; letter-spacing: 0.1em; color: var(--slate); }
   .ftr__langs { display: flex; gap: 16px; }
   .ftr__langs a:hover, .ftr__langs a[aria-current] { color: var(--gold); }

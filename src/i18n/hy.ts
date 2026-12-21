@@ -32,6 +32,7 @@ const hy: Dict = {
     acronymFor: 'for',
     acronymSuffix: 'to success',
     acronymNote: 'Եվ նաև YEGHNIK (Եղնիկ)։',
+    coords: '40°10′ N · 44°31′ E — Երևան',
     stats: [
       { label: 'Լեզուներ', value: 'hy · ru · en', note: 'ինտերֆեյսներ և աջակցություն' },
       { label: 'Կոդի սեփականություն', value: '100%', note: 'ամբողջ կոդը՝ հանձնման պահին' },

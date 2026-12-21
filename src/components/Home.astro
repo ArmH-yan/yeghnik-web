@@ -1,4 +1,5 @@
 ---
+import Dunes from './Dunes.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
 import ProductUI from './ProductUI.astro';
@@ -83,6 +84,8 @@ const d = t(lang);
       </aside>
     </div>
 
+    <Dunes variant="hero" coords={d.hero.coords} />
+
     <div class="wrap">
       <dl class="stats">
         {d.hero.stats.map((s) => (
@@ -100,6 +103,7 @@ const d = t(lang);
   <section class="section">
     <div class="wrap">
       <div class="center-head reveal">
+        <span class="sec-num" aria-hidden="true">{d.problems.label.slice(0, 2)}</span>
         <p class="eyebrow">{d.problems.label}</p>
         <h2 class="h2"><Rich text={d.problems.title} /></h2>
         <p class="lead">{d.problems.lead}</p>
@@ -119,6 +123,7 @@ const d = t(lang);
   <section class="section" id="solutions">
     <div class="wrap">
       <div class="sec-head reveal">
+        <span class="sec-num" aria-hidden="true">{d.services.label.slice(0, 2)}</span>
         <p class="sec-head__label eyebrow">{d.services.label}</p>
         <div class="sec-head__body">
           <h2 class="h2"><Rich text={d.services.title} /></h2>
@@ -145,6 +150,7 @@ const d = t(lang);
   <section class="section" id="work">
     <div class="wrap">
       <div class="sec-head reveal">
+        <span class="sec-num" aria-hidden="true">{d.work.label.slice(0, 2)}</span>
         <p class="sec-head__label eyebrow">{d.work.label}</p>
         <div class="sec-head__body">
           <h2 class="h2"><Rich text={d.work.title} /></h2>
@@ -206,6 +212,7 @@ const d = t(lang);
   <section class="section" id="process">
     <div class="wrap">
       <div class="sec-head reveal">
+        <span class="sec-num" aria-hidden="true">{d.process.label.slice(0, 2)}</span>
         <p class="sec-head__label eyebrow">{d.process.label}</p>
         <div class="sec-head__body">
           <h2 class="h2"><Rich text={d.process.title} /></h2>
@@ -276,6 +283,7 @@ const d = t(lang);
   <section class="section">
     <div class="wrap">
       <div class="sec-head reveal">
+        <span class="sec-num" aria-hidden="true">{d.handover.label.slice(0, 2)}</span>
         <p class="sec-head__label eyebrow">{d.handover.label}</p>
         <div class="sec-head__body">
           <h2 class="h2"><Rich text={d.handover.title} /></h2>
@@ -331,6 +339,7 @@ const d = t(lang);
   <section class="section" id="faq">
     <div class="wrap">
       <div class="sec-head reveal">
+        <span class="sec-num" aria-hidden="true">{d.faq.label.slice(0, 2)}</span>
         <p class="sec-head__label eyebrow">{d.faq.label}</p>
         <div class="sec-head__body">
           <h2 class="h2"><Rich text={d.faq.title} /></h2>
@@ -357,7 +366,7 @@ const d = t(lang);
 
   <!-- ───────────── FINAL CTA ───────────── -->
   <section class="section final" id="start">
-    <div class="final__glow" aria-hidden="true"></div>
+    <Dunes variant="final" />
     <div class="wrap final__in reveal">
       <Mark size={56} />
       <p class="eyebrow">{d.final.eyebrow}</p>
@@ -376,7 +385,7 @@ const d = t(lang);
 
 <style>
   /* shared */
-  .center-head { display: grid; gap: var(--s-3); justify-items: center; text-align: center; max-width: 820px; margin: 0 auto var(--s-6); }
+  .center-head { position: relative; display: grid; gap: var(--s-3); justify-items: center; text-align: center; max-width: 820px; margin: 0 auto var(--s-6); }
   .center-head .lead { max-width: 36em; }
   @media (max-width: 760px) { .center-head { margin-bottom: var(--s-5); } }
 
@@ -540,7 +549,7 @@ const d = t(lang);
   .step__node { position: absolute; left: 0; top: 50%; width: 12px; height: 12px; border: 1.5px solid var(--gold); background: var(--ink); transform: translate(0, -50%) rotate(45deg); }
   .step__node--on { background: var(--gold); }
   .step__n { color: var(--gold); font-size: 2.25rem; font-style: italic; line-height: 1; }
-  .step__time { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--steel); border: 1px solid var(--line-steel); border-radius: 999px; padding: 4px 10px; justify-self: start; }
+  .step__time { border-radius: 2px !important; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--steel); border: 1px solid var(--line-steel); border-radius: 999px; padding: 4px 10px; justify-self: start; }
   .step .muted { font-size: var(--t-sm); }
   .step__get { display: grid; gap: 4px; padding-top: var(--s-2); border-top: 1px solid var(--line-dark); font-size: var(--t-sm); font-weight: 500; }
   .step__get .mono { font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
@@ -564,7 +573,7 @@ const d = t(lang);
   .pkg--hl { border-color: rgba(232, 184, 74, 0.55); background: linear-gradient(180deg, rgba(232, 184, 74, 0.07), var(--graphite) 45%); }
   .pkg__top { display: flex; justify-content: space-between; align-items: center; min-height: 26px; }
   .pkg__n { font-size: var(--t-xs); letter-spacing: 0.1em; color: var(--gold); }
-  .pkg__badge { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink); background: var(--gold); padding: 5px 10px; border-radius: 999px; }
+  .pkg__badge { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink); background: var(--gold); padding: 5px 10px; border-radius: 2px; }
   .pkg__name { font-size: 1.6rem; letter-spacing: -0.015em; line-height: 1.2; }
   .pkg__price { display: flex; align-items: baseline; gap: 10px; }
   .pkg__price .serif { font-size: 3rem; letter-spacing: -0.03em; line-height: 1.1; }
@@ -639,7 +648,7 @@ const d = t(lang);
   }
 
   /* FINAL */
-  .final { overflow: hidden; text-align: center; }
+  .final { overflow: hidden; text-align: center; padding-bottom: clamp(200px, 26vw, 360px); }
   .final__glow { position: absolute; left: 50%; bottom: -40%; width: 900px; height: 600px; transform: translateX(-50%); pointer-events: none;
     background: radial-gradient(closest-side, rgba(232, 184, 74, 0.1), transparent 70%); }
   .final__in { position: relative; display: grid; gap: var(--s-3); justify-items: center; }

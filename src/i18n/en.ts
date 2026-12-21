@@ -32,6 +32,7 @@ const en = {
     acronymFor: 'for',
     acronymSuffix: 'to success',
     acronymNote: 'Also YEGHNIK (Եղնիկ): In Armenian, it stands for “deer”.',
+    coords: '40°10′ N · 44°31′ E — Yerevan',
     stats: [
       { label: 'Languages', value: 'hy · ru · en', note: 'interfaces and support' },
       { label: 'Code ownership', value: '100%', note: 'full source at handover' },

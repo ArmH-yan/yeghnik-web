@@ -32,6 +32,7 @@ const ru: Dict = {
     acronymFor: 'for',
     acronymSuffix: 'to success',
     acronymNote: 'А ещё YEGHNIK (Եղնիկ): по-армянски означает «олень».',
+    coords: '40°10′ N · 44°31′ E — Ереван',
     stats: [
       { label: 'Языки', value: 'hy · ru · en', note: 'интерфейсы и поддержка' },
       { label: 'Владение кодом', value: '100%', note: 'исходники при передаче' },

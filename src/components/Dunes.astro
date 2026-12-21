@@ -1,0 +1,78 @@
+---
+/* Desert horizon: three dune ridges with sunlit crest lines and a low sun.
+   Abstract, flat and geometric on purpose: a quiet landscape, not an illustration. */
+interface Props { variant?: 'hero' | 'final'; coords?: string }
+const { variant = 'hero', coords } = Astro.props;
+const id = `dn-${variant}`;
+
+const far = 'M0 150 C 180 120, 320 96, 520 118 S 860 160, 1040 128 S 1300 92, 1440 112';
+const mid = 'M0 200 C 220 162, 420 150, 640 178 S 980 214, 1180 178 S 1380 150, 1440 160';
+const near = 'M0 238 C 260 214, 520 206, 760 226 S 1160 254, 1440 222';
+const sunX = variant === 'hero' ? 1040 : 720;
+---
+<div class={`dunes dunes--${variant}`} aria-hidden="true">
+  <svg viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice">
+    <defs>
+      <radialGradient id={`${id}-sun`} cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="#f3cd72" stop-opacity="0.85" />
+        <stop offset="0.45" stop-color="#e8b84a" stop-opacity="0.35" />
+        <stop offset="1" stop-color="#e8b84a" stop-opacity="0" />
+      </radialGradient>
+      <linearGradient id={`${id}-far`} x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#1e1e21" /><stop offset="1" stop-color="#101216" />
+      </linearGradient>
+      <linearGradient id={`${id}-mid`} x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#241d16" /><stop offset="1" stop-color="#0f0f10" />
+      </linearGradient>
+      <linearGradient id={`${id}-near`} x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#18130f" /><stop offset="1" stop-color="#0b0d10" />
+      </linearGradient>
+      <linearGradient id={`${id}-crest`} x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#d6bf98" stop-opacity="0" />
+        <stop offset={sunX / 1440} stop-color="#e8b84a" stop-opacity="0.75" />
+        <stop offset="1" stop-color="#d6bf98" stop-opacity="0" />
+      </linearGradient>
+    </defs>
+
+    <!-- low sun, half sunk behind the far ridge -->
+    <ellipse class="dunes__halo" cx={sunX} cy="124" rx="300" ry="108" fill={`url(#${id}-sun)`} opacity="0.3" />
+    <circle class="dunes__sun" cx={sunX} cy="124" r="44" />
+    <line x1="0" y1="124" x2="1440" y2="124" class="dunes__horizon" />
+
+    <path d={`${far} V260 H0Z`} fill={`url(#${id}-far)`} />
+    <path d={far} class="dunes__crest" stroke={`url(#${id}-crest)`} />
+    <path d={`${mid} V260 H0Z`} fill={`url(#${id}-mid)`} />
+    <path d={mid} class="dunes__crest dunes__crest--mid" stroke={`url(#${id}-crest)`} />
+    <path d={`${near} V260 H0Z`} fill={`url(#${id}-near)`} />
+    <path d={near} class="dunes__crest dunes__crest--near" stroke={`url(#${id}-crest)`} />
+
+    <!-- wind: a faint band of blown sand drifting across the ridges -->
+    <rect class="dunes__wind" x="-480" y="140" width="480" height="60" />
+  </svg>
+  {coords && <p class="dunes__coords mono">{coords}</p>}
+</div>
+
+<style>
+  .dunes { position: relative; width: 100%; height: clamp(150px, 19vw, 280px); pointer-events: none; }
+  .dunes svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; }
+  .dunes__horizon { stroke: rgba(214, 191, 152, 0.14); stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .dunes__crest { fill: none; stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .dunes__crest--mid { opacity: 0.6; }
+  .dunes__crest--near { opacity: 0.35; }
+  /* the sun as a drawn ring with a faint fill: same outline language as the antler mark */
+  .dunes__sun { fill: rgba(232, 184, 74, 0.14); stroke: rgba(232, 184, 74, 0.85); stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .dunes__wind { fill: rgba(214, 191, 152, 0.05); filter: blur(14px); animation: wind 38s linear infinite; }
+  @keyframes wind { from { transform: translateX(0); } to { transform: translateX(1920px); } }
+  .dunes__coords { position: absolute; left: max(var(--gutter), calc((100% - var(--max)) / 2)); bottom: 14%;
+    font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--sand); opacity: 0.7;
+    display: flex; align-items: center; gap: 10px; }
+  .dunes__coords::before { content: ''; width: 7px; height: 7px; border: 1px solid var(--gold); transform: rotate(45deg); }
+
+  .dunes--final { position: absolute; left: 0; right: 0; bottom: 0; height: clamp(180px, 24vw, 340px); }
+  .dunes--final .dunes__sun { opacity: 0.8; }
+
+  @media (max-width: 640px) {
+    .dunes__coords { font-size: 9px; letter-spacing: 0.22em; bottom: 10%; }
+  }
+  @media (prefers-reduced-motion: reduce) { .dunes__wind { animation: none; opacity: 0; } }
+</style>

@@ -41,6 +41,10 @@
   --steel: #8b9bb3;          /* grayish blue: quiet technical accent (labels, rails, tints) */
   --steel-rgb: 139, 155, 179;
   --steel-deep: #121925;     /* blue-tinted surface */
+  /* Desert: warm sand for horizons, ridges and survey marks (never body text) */
+  --sand: #d6bf98;
+  --sand-rgb: 214, 191, 152;
+  --umber: #17120d;
 
   --line-dark: rgba(237, 235, 230, 0.1);
   --line-faint: rgba(237, 235, 230, 0.05);  /* hairline between sections */
@@ -74,7 +78,7 @@
   --max: 1240px;
   --gutter: 24px;
   --radius: 2px;
-  --radius-card: 14px;
+  --radius-card: 3px;        /* brutalist slabs: near-square corners */
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
@@ -88,6 +92,12 @@
 
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 80px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Sand grain over everything: static, very faint, never blocks clicks */
+body::after {
+  content: ''; position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: 0.07; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.84 0 0 0 0 0.75 0 0 0 0 0.6 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
 
 body {
   margin: 0;
@@ -140,7 +150,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .eyebrow {
   font-family: var(--font-mono);
   font-size: var(--t-xs);
-  letter-spacing: 0.24em;
+  letter-spacing: 0.32em;
   text-transform: uppercase;
   color: var(--gold);
 }
@@ -165,8 +175,19 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .muted { color: var(--slate); }
 .mono { font-family: var(--font-mono); font-feature-settings: 'tnum' 1; }
 
+/* Monumental section numeral: huge outlined digits behind each heading */
+.sec-num {
+  position: absolute; z-index: 0; pointer-events: none; user-select: none;
+  font-family: var(--font-sans); font-weight: 600; line-height: 0.8; letter-spacing: -0.06em;
+  font-size: clamp(7rem, 17vw, 15rem); color: transparent;
+  -webkit-text-stroke: 1px rgba(var(--sand-rgb), 0.13);
+}
+.sec-head .sec-num { left: -0.04em; top: -0.42em; }
+.center-head .sec-num { left: 50%; top: -0.38em; transform: translateX(-50%); }
+.sec-head > :not(.sec-num), .center-head > :not(.sec-num) { position: relative; z-index: 1; }
+
 /* Section heading: "01 — WHAT WE BUILD" + title */
-.sec-head { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--gutter); margin-bottom: var(--s-6); }
+.sec-head { position: relative; display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--gutter); margin-bottom: var(--s-6); }
 .sec-head__label { grid-column: 1 / span 3; padding-top: 0.6em; }
 .sec-head__body { grid-column: 4 / span 8; display: grid; gap: var(--s-3); }
 @media (max-width: 900px) {
@@ -179,7 +200,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   display: inline-flex; align-items: center; gap: 12px;
   height: 52px; padding: 0 24px;
   font-weight: 600; font-size: var(--t-md); letter-spacing: 0.005em;
-  border-radius: 999px;
+  border-radius: 2px;
   border: 1px solid transparent;
   transition: background-color 200ms var(--ease), color 200ms var(--ease), border-color 200ms var(--ease), transform 200ms var(--ease);
   cursor: pointer; white-space: nowrap;
