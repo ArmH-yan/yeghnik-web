@@ -180,7 +180,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   position: absolute; z-index: 0; pointer-events: none; user-select: none;
   font-family: var(--font-sans); font-weight: 600; line-height: 0.8; letter-spacing: -0.06em;
   font-size: clamp(7rem, 17vw, 15rem); color: transparent;
-  -webkit-text-stroke: 1px rgba(var(--sand-rgb), 0.13);
+  -webkit-text-stroke: 1px rgba(var(--sand-rgb), 0.18);  /* 0.13 + 40% */
 }
 .sec-head .sec-num { left: -0.04em; top: -0.42em; }
 .center-head .sec-num { left: 50%; top: -0.38em; transform: translateX(-50%); }
