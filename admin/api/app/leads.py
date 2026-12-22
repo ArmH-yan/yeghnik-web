@@ -23,8 +23,8 @@ from .notify import send_alert
 from .workhours import Schedule, load_schedule, working_hours_since
 
 AUDITED_FIELDS = [
-    "name", "company", "email", "phone", "lang", "source", "message", "package_slug", "services", "budget_range",
-    "estimated_value_cents", "status", "lost_reason", "owner_id", "next_action", "next_action_due", "client_id",
+    "name", "company", "company_type", "email", "phone", "lang", "source", "message", "package_slug", "services",
+    "budget_range", "estimated_value_cents", "status", "lost_reason", "owner_id", "next_action", "next_action_due", "client_id",
     "archived_at", "deleted_at",
 ]  # fmt: skip
 

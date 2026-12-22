@@ -50,7 +50,7 @@ def test_public_content_needs_token_and_returns_language(anon):
     body = r.json()
     assert body["packages"][0]["name"] == "Բիզնեսի թվայնացում"
     assert [p["price_month_usd"] for p in body["care_plans"]] == [75, 150, 300]
-    assert body["settings"]["contact"]["email"] == "hello@yeghnik.com"
+    assert body["settings"]["contact"]["email"] == "contact@yeghnik.com"
 
 
 def test_export_escapes_formulas(owner):

@@ -32,6 +32,9 @@ const LABELS: Record<string, string> = {
   no_reply: 'No reply',
   'website-form': 'Website form',
   booking: 'Booking',
+  wholesale: 'Wholesale & distribution',
+  logistics: 'Logistics & transport',
+  hospitality: 'Restaurants & hotels',
 };
 
 export const label = (key: string | null | undefined) =>

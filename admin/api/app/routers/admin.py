@@ -61,8 +61,8 @@ def audit_log(
 # --- Export ---------------------------------------------------------------------------------------------------------
 
 EXPORTS = {
-    "leads": (Lead, ["id", "created_at", "name", "company", "email", "phone", "lang", "source", "utm_source",
-                     "utm_medium", "utm_campaign", "budget_range", "status", "lost_reason", "owner_id",
+    "leads": (Lead, ["id", "created_at", "name", "company", "company_type", "email", "phone", "lang", "source",
+                     "services", "utm_source", "utm_medium", "utm_campaign", "budget_range", "status", "lost_reason", "owner_id",
                      "next_action", "next_action_due", "first_reply_at", "client_id", "archived_at"]),
     "clients": (Client, ["id", "created_at", "name", "legal_name", "tax_id", "country", "city", "lang", "status",
                          "tags", "notes"]),
@@ -76,7 +76,7 @@ def _cell(value) -> str:
         return ""
     if isinstance(value, datetime):
         return value.isoformat()
-    text = str(value)
+    text = ", ".join(map(str, value)) if isinstance(value, list) else str(value)
     return "'" + text if text[:1] in ("=", "+", "-", "@") else text  # no formula injection in spreadsheets
 
 

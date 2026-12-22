@@ -2,10 +2,10 @@
 
 import time
 from collections import defaultdict, deque
-from typing import Literal
+from typing import Annotated, Literal
 
 from fastapi import APIRouter, BackgroundTasks, Depends, Header, HTTPException, Request, Response, status
-from pydantic import BaseModel, EmailStr, Field, model_validator
+from pydantic import BaseModel, ConfigDict, EmailStr, Field, model_validator
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
 
@@ -13,7 +13,7 @@ from .. import audit
 from .. import leads as rules
 from ..config import get_settings
 from ..db import get_db
-from ..models import BUDGET_RANGES, CarePlan, Lead, Package, SiteSetting
+from ..models import BUDGET_RANGES, COMPANY_TYPES, CarePlan, Lead, Package, Service, SiteSetting
 
 router = APIRouter(prefix="/api/public", tags=["public"])
 
@@ -33,8 +33,13 @@ def _rate_limited(ip: str) -> bool:
 
 
 class PublicLeadIn(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+
     name: str = Field(min_length=1, max_length=120)
+    surname: str | None = Field(default=None, max_length=80)
     company: str | None = Field(default=None, max_length=200)
+    company_type: Literal[COMPANY_TYPES] | None = None  # type: ignore[valid-type]
+    services: list[Annotated[str, Field(max_length=64)]] = Field(default=[], max_length=30)
     email: EmailStr | None = None
     phone: str | None = Field(default=None, max_length=40)
     message: str | None = Field(default=None, max_length=5000)
@@ -52,7 +57,13 @@ class PublicLeadIn(BaseModel):
     def contact_required(self):
         if not (self.email or self.phone):
             raise ValueError("Email or phone is required")
+        if len(self.full_name) > 120:
+            raise ValueError("Name is too long")
         return self
+
+    @property
+    def full_name(self) -> str:
+        return f"{self.name} {self.surname or ''}".strip()
 
 
 @router.post("/leads", status_code=201)
@@ -62,7 +73,10 @@ def submit_lead(body: PublicLeadIn, request: Request, background: BackgroundTask
     ip = audit.client_ip(request) or "unknown"
     if _rate_limited(ip):
         raise HTTPException(status.HTTP_429_TOO_MANY_REQUESTS, "Too many submissions. Please email us instead.")
-    lead = Lead(**body.model_dump(exclude={"website"}), status="new")
+    lead = Lead(**body.model_dump(exclude={"website", "surname", "services"}), status="new")
+    lead.name = body.full_name
+    known = set(db.scalars(select(Service.slug)))  # includes hidden ones: the visitor's page may be a little old
+    lead.services = [s for s in dict.fromkeys(body.services) if s in known]
     owner = rules.assign_owner(db)
     lead.owner_id = owner.id if owner else None
     db.add(lead)
@@ -73,6 +87,17 @@ def submit_lead(body: PublicLeadIn, request: Request, background: BackgroundTask
     db.refresh(lead)
     background.add_task(rules.alert_new_lead, lead)
     return {"ok": True}
+
+
+@router.get("/services")
+def form_services(lang: Literal["en", "hy", "ru"] = "en", db: Session = Depends(get_db)):
+    """Services offered on the contact form. Names only, so no token: the visitor's browser calls this."""
+    rows = db.scalars(
+        select(Service)
+        .where(Service.is_published.is_(True), Service.deleted_at.is_(None))
+        .order_by(Service.sort, Service.id)
+    )
+    return [{"slug": s.slug, "name": s.name.get(lang) or s.name.get("en")} for s in rows]
 
 
 def _pick(rows, lang: str):

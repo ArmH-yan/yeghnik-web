@@ -8,8 +8,8 @@ React + TypeScript + Vite (`web/`). The same stack we sell.
 | Spec | Status |
 |---|---|
 | 4.6 Platform | Email and password sign-in; TOTP two-factor is built but **switched off for now** (`YGH_REQUIRE_2FA=true` turns it on, with QR setup at first sign-in); 12-hour idle sessions; lockout after 10 failures; roles Owner / Sales / Delivery checked on the server for every request; append-only **audit log** with before/after values; soft delete with 30-day restore (leads, clients); CSV export with formula escaping; CSRF header on every write; security headers |
-| 4.1 Leads | Public `POST /api/public/leads` (honeypot, rate limit by IP, CORS for the site's origins); inbox with Open / Overdue / No reply / All / Archived views and filters; pipeline board with drag and drop and value per column; lead detail with timeline, notes, calls, emails, messages; status rules (next action required, lost reason required); first reply set by the first call, email or message; **no reply after 2 working hours** flagged and alerted once; round-robin assignment to Sales; convert to client with duplicate check on company, email and phone |
-| 4.2 Catalogue (part) | Packages, care plans and add-ons, seeded from the website in EN / HY / RU; editing in three languages side by side; publishing blocked while a language is missing; milestone templates must add up to 100%; every price change audited; `GET /api/public/content?lang=` for the site build |
+| 4.1 Leads | Public `POST /api/public/leads` from the website's contact form (name, surname, phone, company, company type, services; honeypot, rate limit by IP, CORS for the site's origins); inbox with Open / Overdue / No reply / All / Archived views and filters; pipeline board with drag and drop and value per column; lead detail with timeline, notes, calls, emails, messages; status rules (next action required, lost reason required); first reply set by the first call, email or message; **no reply after 2 working hours** flagged and alerted once; round-robin assignment to Sales; convert to client with duplicate check on company, email and phone |
+| 4.2 Catalogue (part) | Packages, care plans and add-ons, seeded from the website in EN / HY / RU; the services offered on the contact form, live on the site through `GET /api/public/services`; editing in three languages side by side; publishing blocked while a language is missing; milestone templates must add up to 100%; every price change audited; `GET /api/public/content?lang=` for the site build |
 | 4.3 Clients (part) | Clients and contacts, with a single main contact |
 | 5 Dashboard (part) | Open pipeline, win rate (90 days), median time to first reply (30 days, working hours), "Needs attention" list |
 | Settings | Working hours (default Mon–Fri 10:00–19:00 Asia/Yerevan) |
@@ -51,7 +51,7 @@ local test accounts and every setting.
 
 ```powershell
 cd admin/api
-.venv\Scripts\python -m pytest                 # 50 tests: auth, permissions per role, lead rules, catalogue, export
+.venv\Scripts\python -m pytest                 # 55 tests: auth, permissions per role, lead rules, contact form, catalogue, export
 cd ../web
 npx tsc -b                                     # type-check
 ```

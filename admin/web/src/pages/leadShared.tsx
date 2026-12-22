@@ -8,6 +8,13 @@ export function useLeadMeta() {
   return useLoad(() => (metaCache ??= get<LeadMeta>('/api/leads/meta')), []).data;
 }
 
+/** Call after the service list changes, so lead screens pick up the new names. */
+export const clearLeadMeta = () => {
+  metaCache = null;
+};
+
+export const serviceName = (meta: LeadMeta, slug: string) => meta.services.find((s) => s.slug === slug)?.name ?? label(slug);
+
 export function useUserOptions() {
   return useLoad(() => get<UserOption[]>('/api/users/options'), []).data ?? [];
 }
@@ -89,6 +96,7 @@ export function NewLeadDialog({ onCreated, onClose }: { onCreated: (l: LeadDetai
   const [f, setF] = useState({
     name: '',
     company: '',
+    company_type: '',
     email: '',
     phone: '',
     lang: 'hy',
@@ -97,6 +105,7 @@ export function NewLeadDialog({ onCreated, onClose }: { onCreated: (l: LeadDetai
     message: '',
     owner_id: '',
   });
+  const [services, setServices] = useState<string[]>([]);
   const [error, setError] = useState('');
   const set = (k: keyof typeof f) => (e: { target: { value: string } }) => setF({ ...f, [k]: e.target.value });
 
@@ -106,6 +115,8 @@ export function NewLeadDialog({ onCreated, onClose }: { onCreated: (l: LeadDetai
       const body = {
         ...f,
         company: f.company || null,
+        company_type: f.company_type || null,
+        services,
         email: f.email || null,
         phone: f.phone || null,
         message: f.message || null,
@@ -127,6 +138,16 @@ export function NewLeadDialog({ onCreated, onClose }: { onCreated: (l: LeadDetai
           </Field>
           <Field label="Company">
             <input value={f.company} onChange={set('company')} />
+          </Field>
+          <Field label="Company type">
+            <select value={f.company_type} onChange={set('company_type')}>
+              <option value="">Unknown</option>
+              {meta?.company_types.map((t) => (
+                <option key={t} value={t}>
+                  {label(t)}
+                </option>
+              ))}
+            </select>
           </Field>
           <Field label="Email">
             <input type="email" value={f.email} onChange={set('email')} />
@@ -170,6 +191,21 @@ export function NewLeadDialog({ onCreated, onClose }: { onCreated: (l: LeadDetai
             </select>
           </Field>
         </div>
+        <fieldset className="pick">
+          <legend className="field__label">Services needed</legend>
+          {meta?.services
+            .filter((s) => s.active)
+            .map((s) => (
+              <label key={s.slug} className="check">
+                <input
+                  type="checkbox"
+                  checked={services.includes(s.slug)}
+                  onChange={(e) => setServices(e.target.checked ? [...services, s.slug] : services.filter((x) => x !== s.slug))}
+                />{' '}
+                {s.name}
+              </label>
+            ))}
+        </fieldset>
         <Field label="Message or notes">
           <textarea rows={3} value={f.message} onChange={set('message')} />
         </Field>

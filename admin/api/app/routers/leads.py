@@ -15,6 +15,7 @@ from ..deps import require
 from ..models import (
     ACTIVITY_TYPES,
     BUDGET_RANGES,
+    COMPANY_TYPES,
     LANGS,
     LEAD_OPEN,
     LEAD_SOURCES,
@@ -23,6 +24,7 @@ from ..models import (
     Client,
     Contact,
     Lead,
+    Service,
     User,
 )
 from ..permissions import has_permission
@@ -50,6 +52,7 @@ class LeadOut(BaseModel):
     id: int
     name: str
     company: str | None
+    company_type: str | None
     email: str | None
     phone: str | None
     lang: str
@@ -84,6 +87,7 @@ class LeadDetailOut(LeadOut):
 class LeadIn(BaseModel):
     name: str = Field(min_length=1, max_length=120)
     company: str | None = Field(default=None, max_length=200)
+    company_type: Literal[COMPANY_TYPES] | None = None  # type: ignore[valid-type]
     email: EmailStr | None = None
     phone: str | None = Field(default=None, max_length=40)
     lang: Lang = "en"
@@ -99,6 +103,7 @@ class LeadIn(BaseModel):
 class LeadPatch(BaseModel):
     name: str | None = Field(default=None, min_length=1, max_length=120)
     company: str | None = None
+    company_type: Literal[COMPANY_TYPES] | None = None  # type: ignore[valid-type]
     email: EmailStr | None = None
     phone: str | None = None
     lang: Lang | None = None
@@ -176,7 +181,8 @@ def _check_owner_id(db: Session, owner_id: int | None) -> None:
 
 
 @router.get("/meta")
-def meta(_: User = Depends(require("leads:read"))):
+def meta(db: Session = Depends(get_db), _: User = Depends(require("leads:read"))):
+    services = db.scalars(select(Service).order_by(Service.sort, Service.id)).all()
     return {
         "statuses": LEAD_STATUSES,
         "open_statuses": LEAD_OPEN,
@@ -185,6 +191,12 @@ def meta(_: User = Depends(require("leads:read"))):
         "budget_ranges": BUDGET_RANGES,
         "activity_types": [t for t in ACTIVITY_TYPES if t != "status"],
         "langs": LANGS,
+        "company_types": COMPANY_TYPES,
+        # Removed services stay listed (active: false) so older leads still show a readable name.
+        "services": [
+            {"slug": s.slug, "name": s.name.get("en") or s.slug, "active": s.is_published and s.deleted_at is None}
+            for s in services
+        ],
     }
 
 

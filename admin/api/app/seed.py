@@ -3,7 +3,7 @@
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from .models import AppSetting, CarePlan, CarePlanI18n, Package, PackageI18n, PackageMilestoneTemplate, SiteSetting
+from .models import AppSetting, CarePlan, CarePlanI18n, Package, PackageI18n, PackageMilestoneTemplate, Service, SiteSetting
 from .workhours import DEFAULT_WORKING_HOURS
 
 PACKAGES = [
@@ -64,9 +64,22 @@ CARE_PLANS = [
      "ru": ("Расширенная", "Приоритет + часы разработки")},
 ]  # fmt: skip
 
+# Options on the website's contact form. src/i18n/*.ts (form.services) holds the same list as a fallback.
+SERVICES = [
+    ("wms", "Warehouse & inventory (WMS)", "Պահեստ և հաշվառում (WMS)", "Склад и учёт запасов (WMS)"),
+    ("crm", "CRM & sales", "CRM և վաճառք", "CRM и продажи"),
+    ("erp", "ERP system", "ERP համակարգ", "ERP-система"),
+    ("automation", "Automation & integrations", "Ավտոմատացում և ինտեգրացիաներ", "Автоматизация и интеграции"),
+    ("dashboards", "Dashboards & reports", "Վահանակներ և հաշվետվություններ", "Дашборды и отчёты"),
+    ("website", "Website", "Կայք", "Сайт"),
+    ("online-store", "Online store", "Առցանց խանութ", "Интернет-магазин"),
+    ("customer-portal", "Customer portal", "Հաճախորդների պորտալ", "Клиентский портал"),
+    ("not-sure", "Not sure yet", "Դեռ վստահ չեմ", "Пока не знаю"),
+]
+
 # The placeholders in src/site.config.ts, until the real values are decided.
 SITE_SETTINGS = {
-    "contact": {"email": "hello@yeghnik.com", "phone": None, "booking_url": "mailto:hello@yeghnik.com", "social": {}},
+    "contact": {"email": "contact@yeghnik.com", "phone": None, "booking_url": "mailto:contact@yeghnik.com", "social": {}},
 }
 
 
@@ -94,6 +107,11 @@ def seed_catalogue(db: Session) -> list[str]:
             plan.i18n.append(CarePlanI18n(lang=lang, name=name, body=body))
         db.add(plan)
         done.append(f"care plan {c['slug']}")
+    for i, (slug, en, hy, ru) in enumerate(SERVICES):
+        if db.scalar(select(Service).where(Service.slug == slug)):  # also when removed in the admin: stays removed
+            continue
+        db.add(Service(slug=slug, name={"en": en, "hy": hy, "ru": ru}, is_published=True, sort=i))
+        done.append(f"service {slug}")
     for key, value in SITE_SETTINGS.items():
         if db.get(SiteSetting, key) is None:
             db.add(SiteSetting(key=key, value=value))

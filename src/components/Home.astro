@@ -5,6 +5,7 @@ import Footer from './Footer.astro';
 import ProductUI from './ProductUI.astro';
 import Mark from './Mark.astro';
 import Rich from './Rich.astro';
+import ContactForm from './ContactForm.astro';
 import { t, type Lang } from '../i18n';
 import { site } from '../site.config';
 
@@ -372,8 +373,9 @@ const d = t(lang);
       <p class="eyebrow">{d.final.eyebrow}</p>
       <h2 class="display final__title"><Rich text={d.final.title} /></h2>
       <p class="lead final__body">{d.final.body}</p>
+      <ContactForm lang={lang} d={d} />
       <div class="final__ctas">
-        <a class="btn btn--gold" href={site.bookingUrl}>{d.final.cta} <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost" href={site.bookingUrl}>{d.final.cta}</a>
         <a class="btn btn--ghost" href={`mailto:${site.email}`}>{site.email}</a>
       </div>
       <p class="hero__note">{d.hero.note}</p>

@@ -1,0 +1,247 @@
+---
+// Contact form. Posts to the admin panel (POST /api/public/leads), where it appears as a new lead.
+import type { Lang } from '../i18n';
+import type { Dict } from '../i18n/en';
+import { site } from '../site.config';
+
+interface Props { lang: Lang; d: Dict; }
+const { lang, d } = Astro.props;
+const f = d.form;
+---
+<form class="cf card" id="contact" method="post" novalidate data-cf data-api={site.adminApi} data-lang={lang}
+  data-required={f.required} data-bad-phone={f.badPhone} data-bad-email={f.badEmail}
+  data-sending={f.sending} data-failed={f.failed} data-too-many={f.tooMany}>
+  <div class="cf__grid">
+    <div class="cf__f">
+      <label for="cf-name">{f.name}</label>
+      <input id="cf-name" name="name" autocomplete="given-name" maxlength="60" required aria-describedby="cf-name-e" />
+      <p class="cf__e" id="cf-name-e"></p>
+    </div>
+    <div class="cf__f">
+      <label for="cf-surname">{f.surname}</label>
+      <input id="cf-surname" name="surname" autocomplete="family-name" maxlength="59" required aria-describedby="cf-surname-e" />
+      <p class="cf__e" id="cf-surname-e"></p>
+    </div>
+    <div class="cf__f">
+      <label for="cf-phone">{f.phone}</label>
+      <input id="cf-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="+374 …" required aria-describedby="cf-phone-e" />
+      <p class="cf__e" id="cf-phone-e"></p>
+    </div>
+    <div class="cf__f">
+      <label for="cf-email">{f.email} <span class="cf__opt">{f.optional}</span></label>
+      <input id="cf-email" name="email" type="email" autocomplete="email" maxlength="254" aria-describedby="cf-email-e" />
+      <p class="cf__e" id="cf-email-e"></p>
+    </div>
+    <div class="cf__f">
+      <label for="cf-company">{f.company} <span class="cf__opt">{f.optional}</span></label>
+      <input id="cf-company" name="company" autocomplete="organization" maxlength="200" />
+    </div>
+    <div class="cf__f">
+      <label for="cf-type">{f.companyType} <span class="cf__opt">{f.optional}</span></label>
+      <select id="cf-type" name="company_type">
+        <option value="">{f.choose}</option>
+        {f.companyTypes.map(([value, label]) => <option value={value}>{label}</option>)}
+      </select>
+    </div>
+  </div>
+
+  <fieldset class="cf__svc">
+    <legend>{f.servicesLabel} <span class="cf__opt">{f.servicesHint}</span></legend>
+    <div class="cf__chips" data-chips>
+      {f.services.map(([value, label]) => (
+        <label class="cf__chip"><input type="checkbox" name="services" value={value} /><span>{label}</span></label>
+      ))}
+    </div>
+  </fieldset>
+
+  <div class="cf__f">
+    <label for="cf-message">{f.message} <span class="cf__opt">{f.optional}</span></label>
+    <textarea id="cf-message" name="message" rows="3" maxlength="5000"></textarea>
+  </div>
+
+  <!-- honeypot: people never see it, bots fill it in -->
+  <div class="cf__hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off" /></label></div>
+
+  <div class="cf__end">
+    <button class="btn btn--gold" type="submit" disabled><span data-btn>{f.submit}</span> <span class="arrow" aria-hidden="true">→</span></button>
+    <p class="cf__note">{f.privacy}</p>
+  </div>
+  <p class="cf__msg" role="alert" data-msg></p>
+</form>
+
+<div class="cf-done card" data-cf-done tabindex="-1" role="status" hidden>
+  <span class="node node--solid" aria-hidden="true"></span>
+  <h3 class="serif">{f.doneTitle}</h3>
+  <p class="muted">{f.doneBody}</p>
+</div>
+
+<style>
+  .cf, .cf-done { width: 100%; max-width: 860px; padding: var(--s-4); text-align: left; scroll-margin-top: 96px; }
+  .cf { display: grid; gap: var(--s-3); }
+  .cf[hidden], .cf-done[hidden] { display: none; }
+  .cf__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-2) var(--gutter); }
+  .cf__f { display: grid; gap: 8px; align-content: start; min-width: 0; }
+  .cf label:not(.cf__chip), .cf legend { font-size: var(--t-sm); font-weight: 500; }
+  .cf__opt { color: var(--slate); font-weight: 400; font-size: var(--t-xs); margin-left: 4px; }
+
+  .cf input:not([type='checkbox']), .cf select, .cf textarea {
+    width: 100%; min-height: 48px; padding: 11px 14px; font: inherit; color: var(--paper);
+    background-color: var(--ink); border: 1px solid rgba(var(--steel-rgb), 0.42); border-radius: var(--radius);
+    transition: border-color 200ms var(--ease);
+  }
+  .cf textarea { resize: vertical; }
+  .cf select {
+    appearance: none; padding-right: 40px; cursor: pointer; color-scheme: dark;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%239aa3af' stroke-width='1.5'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 14px center;
+  }
+  .cf ::placeholder { color: var(--slate); opacity: 0.75; }
+  .cf input:not([type='checkbox']):hover, .cf select:hover, .cf textarea:hover { border-color: rgba(var(--steel-rgb), 0.75); }
+  .cf input:not([type='checkbox']):focus, .cf select:focus, .cf textarea:focus { outline: 0; border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
+  .cf input[aria-invalid='true'] { border-color: #e58a6f; }
+  .cf__e, .cf__msg { color: #f0a48d; font-size: var(--t-sm); line-height: 1.4; }
+  .cf__e:empty, .cf__msg:empty { display: none; }
+
+  .cf__svc { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .cf__svc legend { padding: 0; margin-bottom: 12px; }
+  .cf__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cf__chip { position: relative; cursor: pointer; }
+  .cf__chip input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  .cf__chip span { display: flex; align-items: center; min-height: 44px; padding: 8px 16px; font-size: var(--t-sm); line-height: 1.3;
+    border: 1px solid rgba(var(--steel-rgb), 0.42); border-radius: var(--radius); transition: border-color 200ms var(--ease), background-color 200ms var(--ease), color 200ms var(--ease); }
+  .cf__chip:hover span { border-color: rgba(var(--steel-rgb), 0.75); }
+  .cf__chip input:checked + span { border-color: var(--gold); background: rgba(232, 184, 74, 0.12); color: var(--gold); }
+  .cf__chip input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+  .cf__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .cf__end { display: flex; align-items: center; gap: var(--s-3); }
+  .cf__end .btn { flex: none; }
+  .cf__end .btn:disabled { opacity: 0.6; cursor: default; }
+  .cf__note { font-size: var(--t-xs); line-height: 1.5; color: var(--slate); }
+
+  .cf-done { display: grid; gap: var(--s-2); justify-items: center; text-align: center; padding: var(--s-5) var(--s-4); }
+  .cf-done h3 { font-size: 1.9rem; line-height: 1.2; }
+  .cf-done:focus { outline: 0; }
+  :global(.no-js) .cf { display: none; }
+
+  @media (max-width: 640px) {
+    .cf { padding: var(--s-3) var(--s-2); }
+    .cf__grid { grid-template-columns: 1fr; }
+    .cf__end { flex-direction: column; align-items: stretch; gap: var(--s-2); }
+    .cf__end .btn { justify-content: center; }
+  }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-cf]');
+  const done = document.querySelector<HTMLElement>('[data-cf-done]');
+
+  if (form && done) {
+    const copy = form.dataset;
+    const api = copy.api ?? '';
+    const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    const btnText = form.querySelector<HTMLElement>('[data-btn]')!;
+    const msg = form.querySelector<HTMLElement>('[data-msg]')!;
+    const chips = form.querySelector<HTMLElement>('[data-chips]')!;
+    btn.disabled = false;
+
+    // The built-in list shows at once; the live list from the admin panel replaces it when it arrives.
+    async function loadServices() {
+      try {
+        const res = await fetch(`${api}/api/public/services?lang=${copy.lang}`, { signal: AbortSignal.timeout(5000) });
+        if (!res.ok) return;
+        const list: { slug: string; name: string }[] = await res.json();
+        const picked = new Set(new FormData(form!).getAll('services'));
+        const template = chips.querySelector('.cf__chip')!;
+        chips.replaceChildren(
+          ...list.map(({ slug, name }) => {
+            const chip = template.cloneNode(true) as HTMLElement;
+            const box = chip.querySelector('input')!;
+            box.value = slug;
+            box.checked = picked.has(slug);
+            chip.querySelector('span')!.textContent = name;
+            return chip;
+          }),
+        );
+        chips.closest('fieldset')!.hidden = list.length === 0;
+      } catch {
+        /* admin panel unreachable: keep the built-in list */
+      }
+    }
+    loadServices();
+
+    const problem = (el: HTMLInputElement) => {
+      const v = el.value.trim();
+      if (el.required && !v) return copy.required!;
+      if (el.name === 'phone' && (!/^[+\d\s().-]+$/.test(v) || v.replace(/\D/g, '').length < 6)) return copy.badPhone!;
+      if (el.name === 'email' && v && !el.validity.valid) return copy.badEmail!;
+      return '';
+    };
+    const check = (el: HTMLInputElement) => {
+      const text = problem(el);
+      document.getElementById(`${el.id}-e`)!.textContent = text;
+      el.setAttribute('aria-invalid', String(!!text));
+      return !text;
+    };
+    const checked = [...form.querySelectorAll<HTMLInputElement>('input[aria-describedby]')];
+    checked.forEach((el) => el.addEventListener('input', () => el.getAttribute('aria-invalid') === 'true' && check(el)));
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (btn.disabled) return;
+      msg.textContent = '';
+      const bad = checked.filter((el) => !check(el));
+      if (bad.length) return bad[0].focus();
+
+      const data = new FormData(form);
+      const text = (k: string) => String(data.get(k) ?? '').trim() || null;
+      const utm = new URLSearchParams(location.search);
+      const label = btnText.textContent;
+      btn.disabled = true;
+      btnText.textContent = copy.sending!;
+      try {
+        const res = await fetch(`${api}/api/public/leads`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: AbortSignal.timeout(20000),
+          body: JSON.stringify({
+            name: text('name'),
+            surname: text('surname'),
+            phone: text('phone'),
+            email: text('email'),
+            company: text('company'),
+            company_type: text('company_type'),
+            services: data.getAll('services'),
+            message: text('message'),
+            website: text('website'),
+            lang: copy.lang,
+            page_url: location.href.slice(0, 500),
+            utm_source: utm.get('utm_source')?.slice(0, 120),
+            utm_medium: utm.get('utm_medium')?.slice(0, 120),
+            utm_campaign: utm.get('utm_campaign')?.slice(0, 120),
+          }),
+        });
+        if (!res.ok) {
+          // The server is stricter about email addresses than the browser: point at that field.
+          const detail = res.status === 422 ? (await res.json().catch(() => null))?.detail : null;
+          const email = checked.find((el) => el.name === 'email')!;
+          if (Array.isArray(detail) && detail.some((x) => x.loc?.includes('email'))) {
+            document.getElementById(`${email.id}-e`)!.textContent = copy.badEmail!;
+            email.setAttribute('aria-invalid', 'true');
+            email.focus();
+          } else msg.textContent = res.status === 429 ? copy.tooMany! : copy.failed!;
+          return;
+        }
+        form.reset();
+        form.hidden = true;
+        done.hidden = false;
+        done.focus();
+      } catch {
+        msg.textContent = copy.failed!;
+      } finally {
+        btn.disabled = false;
+        btnText.textContent = label;
+      }
+    });
+  }
+</script>

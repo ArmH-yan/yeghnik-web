@@ -1,14 +1,16 @@
-"""Package catalogue: packages, care plans and add-ons (docs/ADMIN.md 4.2). Prices are USD cents."""
+"""Package catalogue: packages, care plans, add-ons and form services (docs/ADMIN.md 4.2). Prices are USD cents."""
+
+import re
 
 from fastapi import APIRouter, Depends, HTTPException, Request, status
-from pydantic import BaseModel, Field
-from sqlalchemy import select
+from pydantic import BaseModel, ConfigDict, Field
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session, selectinload
 
 from .. import audit
 from ..db import get_db, utcnow
 from ..deps import require
-from ..models import LANGS, AddOn, CarePlan, CarePlanI18n, Package, PackageI18n, PackageMilestoneTemplate, User
+from ..models import LANGS, AddOn, CarePlan, CarePlanI18n, Package, PackageI18n, PackageMilestoneTemplate, Service, User
 
 router = APIRouter(prefix="/api/catalogue", tags=["catalogue"])
 
@@ -79,6 +81,24 @@ class AddOnIn(BaseModel):
 
 class AddOnOut(AddOnIn):
     id: int
+
+
+class ServiceName(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+
+    en: str = Field(min_length=1, max_length=80)  # required: the admin panel and the slug use it
+    hy: str = Field(default="", max_length=80)
+    ru: str = Field(default="", max_length=80)
+
+
+class ServiceIn(BaseModel):
+    name: ServiceName
+    is_published: bool = True
+
+
+class ServiceOut(ServiceIn):
+    id: int
+    slug: str
 
 
 def _missing(texts: dict[str, BaseModel], required: tuple[str, ...]) -> list[str]:
@@ -246,4 +266,76 @@ def delete_add_on(add_on_id: int, request: Request, db: Session = Depends(get_db
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Add-on not found")
     a.deleted_at = utcnow()
     audit.record(db, request=request, user=user, action="add_on.delete", entity="add_on", entity_id=a.id)
+    db.commit()
+
+
+# --- Services offered on the website's contact form -----------------------------------------------------------------
+
+
+def _service_out(s: Service) -> ServiceOut:
+    return ServiceOut(id=s.id, slug=s.slug, name=ServiceName(**s.name), is_published=s.is_published)
+
+
+def _get_service(db: Session, service_id: int) -> Service:
+    s = db.get(Service, service_id)
+    if s is None or s.deleted_at is not None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Service not found")
+    return s
+
+
+def _check_service(body: ServiceIn) -> None:
+    missing = [lang for lang in LANGS if not getattr(body.name, lang)]
+    _block_incomplete_publish(missing, body.is_published)
+
+
+def _new_slug(db: Session, name: str) -> str:
+    base = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")[:56].strip("-") or "service"
+    taken = set(db.scalars(select(Service.slug)))
+    slug, n = base, 2
+    while slug in taken:
+        slug, n = f"{base}-{n}", n + 1
+    return slug
+
+
+@router.get("/services", response_model=list[ServiceOut])
+def list_services(db: Session = Depends(get_db), _: User = Depends(require("catalogue:read"))):
+    rows = db.scalars(select(Service).where(Service.deleted_at.is_(None)).order_by(Service.sort, Service.id))
+    return [_service_out(s) for s in rows]
+
+
+@router.post("/services", response_model=ServiceOut, status_code=201)
+def create_service(body: ServiceIn, request: Request, db: Session = Depends(get_db),
+                   user: User = Depends(require("catalogue:write"))):  # fmt: skip
+    _check_service(body)
+    last = db.scalar(select(func.max(Service.sort)))
+    s = Service(slug=_new_slug(db, body.name.en), name=body.name.model_dump(), is_published=body.is_published,
+                sort=0 if last is None else last + 1)  # fmt: skip
+    db.add(s)
+    db.flush()
+    audit.record(db, request=request, user=user, action="service.create", entity="service", entity_id=s.id,
+                 after=body.model_dump())  # fmt: skip
+    db.commit()
+    return _service_out(s)
+
+
+@router.put("/services/{service_id}", response_model=ServiceOut)
+def update_service(service_id: int, body: ServiceIn, request: Request, db: Session = Depends(get_db),
+                   user: User = Depends(require("catalogue:write"))):  # fmt: skip
+    s = _get_service(db, service_id)
+    _check_service(body)
+    b, after = audit.diff({"name": s.name, "is_published": s.is_published}, body.model_dump())
+    s.name, s.is_published = body.name.model_dump(), body.is_published
+    if after:
+        audit.record(db, request=request, user=user, action="service.update", entity="service", entity_id=s.id,
+                     before=b, after=after)  # fmt: skip
+    db.commit()
+    return _service_out(s)
+
+
+@router.delete("/services/{service_id}", status_code=204)
+def delete_service(service_id: int, request: Request, db: Session = Depends(get_db),
+                   user: User = Depends(require("catalogue:write"))):  # fmt: skip
+    s = _get_service(db, service_id)
+    s.deleted_at = utcnow()
+    audit.record(db, request=request, user=user, action="service.delete", entity="service", entity_id=s.id)
     db.commit()

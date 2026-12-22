@@ -4,7 +4,7 @@ import { ApiError, del, get, patch, post, type LeadDetail } from '../api';
 import { useAuth } from '../auth';
 import { dateTime, fromLocalInput, label, money, toLocalInput } from '../format';
 import { Alert, Field, Flags, Modal, PageHead, StatusPill, errorText, useLoad } from '../ui';
-import { StatusDialog, needsDetails, useLeadMeta, useUserOptions } from './leadShared';
+import { StatusDialog, needsDetails, serviceName, useLeadMeta, useUserOptions } from './leadShared';
 
 export default function LeadPage() {
   const { id } = useParams();
@@ -129,11 +129,27 @@ export default function LeadPage() {
               <dd>{lead.email ? <a href={`mailto:${lead.email}`}>{lead.email}</a> : '—'}</dd>
               <dt>Phone</dt>
               <dd>{lead.phone ? <a href={`tel:${lead.phone}`}>{lead.phone}</a> : '—'}</dd>
+              <dt>Company</dt>
+              <dd>{lead.company ?? '—'}</dd>
+              <dt>Company type</dt>
+              <dd>{label(lead.company_type)}</dd>
               <dt>Language</dt>
               <dd className="mono">{lead.lang.toUpperCase()}</dd>
               <dt>First reply</dt>
               <dd>{lead.first_reply_at ? dateTime(lead.first_reply_at) : <span className="text-amber">Not yet</span>}</dd>
             </dl>
+          </section>
+          <section className="panel">
+            <h2 className="panel__title">Services needed</h2>
+            {lead.services.length ? (
+              <ul className="service-tags">
+                {lead.services.map((s) => (
+                  <li key={s}>{serviceName(meta, s)}</li>
+                ))}
+              </ul>
+            ) : (
+              <p className="muted small">None chosen.</p>
+            )}
           </section>
           <section className="panel">
             <h2 className="panel__title">Deal</h2>

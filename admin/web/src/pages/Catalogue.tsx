@@ -1,8 +1,9 @@
 import { useState, type FormEvent } from 'react';
-import { del, get, patch, post, put, type AddOn, type CarePlan, type Lang, type Package } from '../api';
+import { del, get, patch, post, put, type AddOn, type CarePlan, type Lang, type Package, type Service } from '../api';
 import { useAuth } from '../auth';
 import { money } from '../format';
 import { Alert, Field, PageHead, errorText, useLoad } from '../ui';
+import { clearLeadMeta } from './leadShared';
 
 const LANGS: [Lang, string][] = [
   ['en', 'EN'],
@@ -17,6 +18,7 @@ export default function Catalogue() {
   const editable = can('catalogue:write');
   const pkgs = useLoad(() => get<Package[]>('/api/catalogue/packages'), []);
   const plans = useLoad(() => get<CarePlan[]>('/api/catalogue/care-plans'), []);
+  const services = useLoad(() => get<Service[]>('/api/catalogue/services'), []);
   const addOns = useLoad(() => get<AddOn[]>('/api/catalogue/add-ons'), []);
 
   return (
@@ -26,7 +28,7 @@ export default function Catalogue() {
         One price list for the website and proposals. Prices are in USD. A package or plan can only be published when every language is filled in.
         {!editable && ' Only the Owner can change it.'}
       </p>
-      <Alert>{pkgs.error || plans.error || addOns.error}</Alert>
+      <Alert>{pkgs.error || plans.error || services.error || addOns.error}</Alert>
 
       <h2 className="section-title">Packages</h2>
       <div className="stack">
@@ -41,6 +43,18 @@ export default function Catalogue() {
           <CarePlanEditor key={p.id} plan={p} editable={editable} onSaved={(np) => plans.setData(plans.data!.map((x) => (x.id === np.id ? np : x)))} />
         ))}
       </div>
+
+      <h2 className="section-title">Contact form services</h2>
+      {services.data && (
+        <Services
+          rows={services.data}
+          editable={editable}
+          reload={() => {
+            clearLeadMeta();
+            services.reload();
+          }}
+        />
+      )}
 
       <h2 className="section-title">Add-ons</h2>
       <AddOns rows={addOns.data ?? []} editable={editable} reload={addOns.reload} />
@@ -316,5 +330,81 @@ function AddOns({ rows, editable, reload }: { rows: AddOn[]; editable: boolean; 
         </form>
       )}
     </section>
+  );
+}
+
+const NO_NAME: Record<Lang, string> = { en: '', hy: '', ru: '' };
+
+function Services({ rows, editable, reload }: { rows: Service[]; editable: boolean; reload: () => void }) {
+  return (
+    <section className="panel stack">
+      <p className="muted small">What visitors can pick under “What do you need?” on the website. Changes show on the site straight away. Leads that already picked a removed service keep it.</p>
+      {rows.map((s) => (
+        <ServiceRow key={s.id} service={s} editable={editable} reload={reload} />
+      ))}
+      {rows.length === 0 && <p className="muted">No services yet, so the form hides this question.</p>}
+      {editable && <ServiceRow editable reload={reload} />}
+    </section>
+  );
+}
+
+/** One service. Without `service`, the row adds a new one. */
+function ServiceRow({ service, editable, reload }: { service?: Service; editable: boolean; reload: () => void }) {
+  const [name, setName] = useState(service?.name ?? NO_NAME);
+  const [shown, setShown] = useState(service?.is_published ?? true);
+  const [error, setError] = useState('');
+  const dirty = !service || shown !== service.is_published || LANGS.some(([l]) => name[l] !== service.name[l]);
+
+  async function run(fn: () => Promise<unknown>) {
+    setError('');
+    try {
+      await fn();
+      if (!service) setName(NO_NAME);
+      reload();
+    } catch (e) {
+      setError(errorText(e));
+    }
+  }
+
+  return (
+    <form
+      className="service-row"
+      onSubmit={(e) => {
+        e.preventDefault();
+        const body = { name, is_published: shown };
+        run(() => (service ? put(`/api/catalogue/services/${service.id}`, body) : post('/api/catalogue/services', body)));
+      }}
+    >
+      <Alert>{error}</Alert>
+      <fieldset disabled={!editable}>
+        {LANGS.map(([l, t]) => (
+          <input
+            key={l}
+            lang={l}
+            required={l === 'en' || shown}
+            maxLength={80}
+            placeholder={service ? t : `New service · ${t}`}
+            aria-label={`${service?.name.en ?? 'New service'} · ${t}`}
+            value={name[l]}
+            onChange={(e) => setName({ ...name, [l]: e.target.value })}
+          />
+        ))}
+        <label className="check">
+          <input type="checkbox" checked={shown} onChange={(e) => setShown(e.target.checked)} /> Shown
+        </label>
+        {editable && (
+          <span className="service-row__act">
+            <button className="btn btn--ghost btn--sm" disabled={!dirty}>
+              {service ? 'Save' : 'Add'}
+            </button>
+            {service && (
+              <button type="button" className="link-btn" onClick={() => confirm(`Remove “${service.name.en}”?`) && run(() => del(`/api/catalogue/services/${service.id}`))}>
+                Remove
+              </button>
+            )}
+          </span>
+        )}
+      </fieldset>
+    </form>
   );
 }

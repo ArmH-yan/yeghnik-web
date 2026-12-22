@@ -71,6 +71,7 @@ export type Lead = {
   id: number;
   name: string;
   company: string | null;
+  company_type: string | null;
   email: string | null;
   phone: string | null;
   lang: 'en' | 'hy' | 'ru';
@@ -107,6 +108,8 @@ export type LeadMeta = {
   budget_ranges: string[];
   activity_types: string[];
   langs: string[];
+  company_types: string[];
+  services: { slug: string; name: string; active: boolean }[];
 };
 export type BoardColumn = { status: string; count: number; value_cents: number; items: Lead[] };
 
@@ -151,6 +154,7 @@ export type CarePlan = {
   text: Partial<Record<Lang, { name: string; body: string }>>;
   missing: Lang[];
 };
+export type Service = { id: number; slug: string; name: Record<Lang, string>; is_published: boolean };
 export type AddOn = { id: number; name: string; unit_price_cents: number; unit: string };
 
 export type TeamUser = {

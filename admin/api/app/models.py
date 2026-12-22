@@ -23,6 +23,10 @@ BUDGET_RANGES = ("lt_500", "500_2k", "2k_8k", "8k_plus", "unknown")
 BUDGET_FLOOR_CENTS = {"lt_500": 0, "500_2k": 50_000, "2k_8k": 200_000, "8k_plus": 800_000, "unknown": 0}
 ACTIVITY_TYPES = ("note", "call", "email", "message", "status")
 REPLY_ACTIVITY_TYPES = ("call", "email", "message")
+COMPANY_TYPES = (
+    "retail", "wholesale", "manufacturing", "construction", "logistics", "hospitality", "healthcare", "education",
+    "professional_services", "other",
+)  # fmt: skip
 CLIENT_STATUSES = ("active", "past", "paused")
 
 
@@ -145,6 +149,7 @@ class Lead(Timestamps, Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(String(120))
     company: Mapped[str | None] = mapped_column(String(200))
+    company_type: Mapped[str | None] = mapped_column(String(32))
     email: Mapped[str | None] = mapped_column(String(254), index=True)
     phone: Mapped[str | None] = mapped_column(String(40))
     lang: Mapped[str] = mapped_column(String(2), default="en")
@@ -155,7 +160,7 @@ class Lead(Timestamps, Base):
     page_url: Mapped[str | None] = mapped_column(String(500))
     message: Mapped[str | None] = mapped_column(Text)
     package_slug: Mapped[str | None] = mapped_column(String(64))
-    services: Mapped[list] = mapped_column(JSON, default=list)
+    services: Mapped[list] = mapped_column(JSON, default=list)  # Service slugs
     budget_range: Mapped[str] = mapped_column(String(16), default="unknown")
     estimated_value_cents: Mapped[int | None] = mapped_column(Integer)
     status: Mapped[str] = mapped_column(String(16), default="new", index=True)
@@ -253,6 +258,18 @@ class CarePlanI18n(Base):
     lang: Mapped[str] = mapped_column(String(2))
     name: Mapped[str] = mapped_column(String(120), default="")
     body: Mapped[str] = mapped_column(String(500), default="")
+
+
+class Service(Timestamps, Base):
+    """What a visitor can pick under "What do you need?" on the website's contact form."""
+
+    __tablename__ = "services"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    slug: Mapped[str] = mapped_column(String(64), unique=True)  # stored on leads, so it never changes
+    name: Mapped[dict] = mapped_column(JSON, default=dict)  # {"en": …, "hy": …, "ru": …}
+    is_published: Mapped[bool] = mapped_column(Boolean, default=True)
+    sort: Mapped[int] = mapped_column(Integer, default=0)
 
 
 class AddOn(Timestamps, Base):

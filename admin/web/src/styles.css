@@ -264,3 +264,13 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .login .btn { justify-content: center; }
 .totp-setup { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
 .totp-setup img { border-radius: var(--r); }
+
+/* Contact form services */
+.service-row fieldset { border: 0; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto 130px; gap: 8px 10px; align-items: center; }
+.service-row .check { padding: 0; margin: 0; }
+.service-row__act { display: flex; gap: 10px; align-items: center; }
+.service-tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.service-tags li { padding: 4px 9px; border: 1px solid var(--line-strong); border-radius: var(--r); font-size: 12.5px; }
+.pick { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.pick legend { padding: 0; margin-bottom: 6px; }
+@media (max-width: 800px) { .service-row fieldset { grid-template-columns: 1fr; } }
