@@ -33,8 +33,8 @@ const links: [string, string][] = [
       </div>
       <a class="btn btn--gold btn--sm hdr__cta" href="#start">{d.nav.cta}</a>
       <button class="hdr__toggle" type="button" aria-expanded="false" aria-controls="mnav" data-open={d.nav.menu} data-close={d.nav.close}>
-        <span class="hdr__bars" aria-hidden="true"></span>
-        <span class="sr">{d.nav.menu}</span>
+        <span class="hdr__bars" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="sr" data-label>{d.nav.menu}</span>
       </button>
     </div>
   </div>
@@ -75,28 +75,36 @@ const links: [string, string][] = [
   .lang a:hover { color: var(--paper); }
   .lang a[aria-current] { color: var(--gold); }
 
-  .hdr__toggle { display: none; background: none; border: 0; width: 40px; height: 40px; cursor: pointer; color: var(--paper); position: relative; }
-  .hdr__bars, .hdr__bars::before { position: absolute; left: 10px; width: 20px; height: 1.5px; background: currentColor; transition: transform 200ms var(--ease); }
-  .hdr__bars { top: 16px; }
-  .hdr__bars::before { content: ''; left: 0; top: 7px; }
-  .hdr__toggle[aria-expanded='true'] .hdr__bars { transform: translateY(3.5px) rotate(45deg); }
-  .hdr__toggle[aria-expanded='true'] .hdr__bars::before { transform: translateY(-7px) rotate(-90deg); }
+  .hdr__toggle { display: none; place-items: center; width: 44px; height: 44px; padding: 0; cursor: pointer; color: var(--paper); background: rgba(var(--steel-rgb), 0.08); border: 1px solid var(--line-steel); border-radius: var(--radius); transition: border-color 200ms var(--ease), color 200ms var(--ease); }
+  .hdr__toggle:hover, .hdr__toggle[aria-expanded='true'] { color: var(--gold); border-color: rgba(232, 184, 74, 0.45); }
+  .hdr__bars { display: grid; gap: 5px; width: 20px; }
+  .hdr__bars i { height: 2px; background: currentColor; transition: transform 200ms var(--ease), opacity 200ms var(--ease); }
+  .hdr__toggle[aria-expanded='true'] i:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hdr__toggle[aria-expanded='true'] i:nth-child(2) { opacity: 0; }
+  .hdr__toggle[aria-expanded='true'] i:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
   /* header's backdrop-filter makes it the containing block, so size explicitly */
   .mnav { position: absolute; top: 72px; left: 0; right: 0; height: calc(100dvh - 72px); overflow-y: auto; border-top: 1px solid var(--line-dark); background: var(--ink); }
   .mnav nav { display: grid; padding-top: var(--s-2); padding-bottom: var(--s-4); }
   .mnav a:not(.btn) { display: flex; gap: 16px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--line-dark); font-size: var(--t-xl); font-weight: 600; letter-spacing: -0.01em; }
+  .mnav a:not(.btn):hover { color: var(--gold); }
   .mnav a .mono { font-size: var(--t-xs); color: var(--gold); letter-spacing: 0.1em; }
   .mnav .btn { margin-top: var(--s-4); justify-content: center; }
 
   @media (max-width: 1040px) {
     .hdr__nav { display: none; }
     .hdr__end { margin-left: auto; }
+    .hdr__toggle { display: grid; }
+  }
+  /* tablet: a two-column panel under the header, page dimmed behind it */
+  @media (min-width: 641px) {
+    .mnav { height: auto; max-height: calc(100dvh - 72px); border-bottom: 1px solid var(--line-steel); box-shadow: 0 0 0 100vmax rgba(5, 6, 8, 0.72); clip-path: inset(0 0 -100vmax 0); }
+    .mnav nav { grid-template-columns: 1fr 1fr; column-gap: var(--s-4); }
+    .mnav .btn { display: none; }  /* already in the header at this size */
   }
   @media (max-width: 640px) {
     .hdr__cta { display: none; }
-    .hdr__toggle { display: block; }
     .hdr__in { gap: var(--s-2); }
     .lang a { padding: 6px 5px; }
   }
@@ -110,13 +118,25 @@ const links: [string, string][] = [
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 
+  const label = btn?.querySelector<HTMLElement>('[data-label]');
+  const behind = document.querySelectorAll<HTMLElement>('main, footer');
+  const isOpen = () => btn?.getAttribute('aria-expanded') === 'true';
   const setOpen = (open: boolean) => {
-    if (!btn || !menu) return;
+    if (!btn || !menu || open === isOpen()) return;
     btn.setAttribute('aria-expanded', String(open));
+    if (label) label.textContent = (open ? btn.dataset.close : btn.dataset.open) ?? '';
     menu.hidden = !open;
+    behind.forEach((el) => { el.inert = open; });
     document.body.style.overflow = open ? 'hidden' : '';
   };
-  btn?.addEventListener('click', () => setOpen(btn.getAttribute('aria-expanded') !== 'true'));
+  btn?.addEventListener('click', () => setOpen(!isOpen()));
   menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+  document.addEventListener('click', (e) => { if (!hdr?.contains(e.target as Node)) setOpen(false); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !isOpen()) return;
+    setOpen(false);
+    btn?.focus();
+  });
+  // rotating or widening to the desktop layout must not leave the page locked
+  window.matchMedia('(min-width: 1041px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
 </script>
