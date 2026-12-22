@@ -32,9 +32,10 @@ export default function Login() {
     setBusy(true);
     setError('');
     try {
-      const r = await post<{ mfa: 'setup' | 'verify' }>('/api/auth/login', { email, password });
+      const r = await post<{ mfa: 'setup' | 'verify' | 'none'; user: Me | null }>('/api/auth/login', { email, password });
       setPassword('');
-      setStep(r.mfa);
+      if (r.mfa === 'none' && r.user) setMe(r.user); // two-factor switched off on the server
+      else if (r.mfa !== 'none') setStep(r.mfa);
     } catch (err) {
       setError(errorText(err));
     } finally {

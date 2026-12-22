@@ -45,6 +45,8 @@ def create_app() -> FastAPI:
         weak = [n for n in ("secret_key", "content_token") if getattr(s, n).startswith("dev-")]
         if weak or not s.cookie_secure:
             raise RuntimeError(f"Refusing to start in prod: set YGH_SECRET_KEY, YGH_CONTENT_TOKEN, YGH_COOKIE_SECURE ({weak})")
+    if not s.require_2fa:
+        log.warning("Two-factor sign-in is OFF (YGH_REQUIRE_2FA=false). Spec 4.6 requires it before launch.")
     docs = s.env != "prod"
     app = FastAPI(
         title="YEGHNIK Admin API",

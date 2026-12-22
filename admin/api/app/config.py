@@ -16,6 +16,8 @@ class Settings(BaseSettings):
     secret_key: str = "dev-only-secret-change-me"  # signs nothing; derives the key that encrypts TOTP secrets
 
     # Sessions and login (spec 4.6)
+    # Two-factor (TOTP) at sign-in. Off for now by decision on 2026-12-21; the spec (4.6) wants it on before launch.
+    require_2fa: bool = False
     session_cookie: str = "ygh_session"
     session_idle_hours: int = 12
     cookie_secure: bool = False

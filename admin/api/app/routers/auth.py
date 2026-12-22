@@ -36,10 +36,6 @@ class LoginIn(BaseModel):
     password: str
 
 
-class LoginOut(BaseModel):
-    mfa: Literal["setup", "verify"]
-
-
 class TotpSetupOut(BaseModel):
     secret: str
     otpauth_uri: str
@@ -55,6 +51,11 @@ class MeOut(BaseModel):
     email: str
     role: str
     permissions: list[str]
+
+
+class LoginOut(BaseModel):
+    mfa: Literal["setup", "verify", "none"]
+    user: MeOut | None = None  # set when two-factor is off and the password alone signs in
 
 
 class PasswordIn(BaseModel):
@@ -95,10 +96,17 @@ def login(body: LoginIn, request: Request, response: Response, db: Session = Dep
 
     s = get_settings()
     token = new_session_token()
+    skip_2fa = not s.require_2fa
+    if skip_2fa:
+        user.failed_logins = 0
+        user.last_login_at = utcnow()
+        audit.record(db, request=request, user=user, action="user.login", entity="user", entity_id=user.id,
+                     after={"two_factor": "off"})  # fmt: skip
     db.add(
         AuthSession(
             token_hash=hash_token(token),
             user_id=user.id,
+            mfa_passed=skip_2fa,
             ip=audit.client_ip(request),
             user_agent=(request.headers.get("user-agent") or "")[:255],
         )
@@ -113,6 +121,8 @@ def login(body: LoginIn, request: Request, response: Response, db: Session = Dep
         max_age=s.session_idle_hours * 3600,
         path="/",
     )
+    if skip_2fa:
+        return LoginOut(mfa="none", user=me_out(user))
     return LoginOut(mfa="verify" if user.totp_secret_enc else "setup")
 
 

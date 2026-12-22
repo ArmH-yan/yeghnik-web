@@ -5,6 +5,7 @@ _db_dir = tempfile.mkdtemp(prefix="ygh-test-")
 os.environ["YGH_DATABASE_URL"] = f"sqlite:///{_db_dir}/test.db"
 os.environ["YGH_RUN_JOBS"] = "false"
 os.environ["YGH_ENV"] = "test"
+os.environ["YGH_REQUIRE_2FA"] = "true"  # most tests cover the two-factor flow; test_two_factor_off flips it
 os.environ.pop("YGH_TELEGRAM_BOT_TOKEN", None)
 
 import pyotp  # noqa: E402

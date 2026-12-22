@@ -7,7 +7,7 @@ React + TypeScript + Vite (`web/`). The same stack we sell.
 
 | Spec | Status |
 |---|---|
-| 4.6 Platform | Sign-in with **required TOTP two-factor** (QR setup at first sign-in); 12-hour idle sessions; lockout after 10 failures; roles Owner / Sales / Delivery checked on the server for every request; append-only **audit log** with before/after values; soft delete with 30-day restore (leads, clients); CSV export with formula escaping; CSRF header on every write; security headers |
+| 4.6 Platform | Email and password sign-in; TOTP two-factor is built but **switched off for now** (`YGH_REQUIRE_2FA=true` turns it on, with QR setup at first sign-in); 12-hour idle sessions; lockout after 10 failures; roles Owner / Sales / Delivery checked on the server for every request; append-only **audit log** with before/after values; soft delete with 30-day restore (leads, clients); CSV export with formula escaping; CSRF header on every write; security headers |
 | 4.1 Leads | Public `POST /api/public/leads` (honeypot, rate limit by IP, CORS for the site's origins); inbox with Open / Overdue / No reply / All / Archived views and filters; pipeline board with drag and drop and value per column; lead detail with timeline, notes, calls, emails, messages; status rules (next action required, lost reason required); first reply set by the first call, email or message; **no reply after 2 working hours** flagged and alerted once; round-robin assignment to Sales; convert to client with duplicate check on company, email and phone |
 | 4.2 Catalogue (part) | Packages, care plans and add-ons, seeded from the website in EN / HY / RU; editing in three languages side by side; publishing blocked while a language is missing; milestone templates must add up to 100%; every price change audited; `GET /api/public/content?lang=` for the site build |
 | 4.3 Clients (part) | Clients and contacts, with a single main contact |
@@ -51,7 +51,7 @@ local test accounts and every setting.
 
 ```powershell
 cd admin/api
-.venv\Scripts\python -m pytest                 # 49 tests: auth, permissions per role, lead rules, catalogue, export
+.venv\Scripts\python -m pytest                 # 50 tests: auth, permissions per role, lead rules, catalogue, export
 cd ../web
 npx tsc -b                                     # type-check
 ```
@@ -65,6 +65,7 @@ npx tsc -b                                     # type-check
 - **Required in prod** (`YGH_ENV=prod` refuses to start without them): `YGH_SECRET_KEY` (it also encrypts the TOTP
   secrets, so keep it stable), `YGH_CONTENT_TOKEN`, `YGH_COOKIE_SECURE=true`, and `YGH_PUBLIC_ORIGINS` set to the
   site's origins. Behind a proxy, also set `YGH_TRUST_PROXY=true`.
+- **Two-factor:** set `YGH_REQUIRE_2FA=true` before launch (spec 4.6). The API logs a warning at start while it is off.
 - **Rate limit** is per process. With several workers, also rate-limit `/api/public/leads` at the proxy.
 - **Unanswered-lead check:** runs inside the API every 5 minutes. With several workers, set `YGH_RUN_JOBS=false` and
   run `python -m app.cli check-leads` from cron instead.
