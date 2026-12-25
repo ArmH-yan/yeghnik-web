@@ -192,7 +192,7 @@ export default function LeadPage() {
                 {money(lead.value_cents)}
                 {lead.estimated_value_cents == null && <span className="muted small"> (from budget)</span>}
               </dd>
-              <dt>Package</dt>
+              <dt>System</dt>
               <dd>{label(lead.package_slug)}</dd>
             </dl>
           </section>

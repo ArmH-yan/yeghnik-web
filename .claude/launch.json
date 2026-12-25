@@ -10,14 +10,14 @@
     {
       "name": "admin-api",
       "runtimeExecutable": "admin/api/.venv/Scripts/python.exe",
-      "runtimeArgs": ["-m", "uvicorn", "app.main:app", "--app-dir", "admin/api", "--port", "8000"],
-      "port": 8000
+      "runtimeArgs": ["-m", "uvicorn", "app.main:app", "--app-dir", "admin/api", "--port", "8010"],
+      "port": 8010
     },
     {
       "name": "admin-web",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["--prefix", "admin/web", "run", "dev", "--", "--port", "5173", "--strictPort"],
-      "port": 5173
+      "runtimeArgs": ["--prefix", "admin/web", "run", "dev", "--", "--port", "5183", "--strictPort"],
+      "port": 5183
     }
   ]
 }

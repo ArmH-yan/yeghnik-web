@@ -5,6 +5,17 @@ Status: **draft v0.1** · Owner: YEGHNIK founders · Last updated: 2026-12-21
 The internal panel that runs the studio: leads, proposals, clients, projects, billing, support and the website's
 content. It lives at `admin.yeghnik.com`. Version 2 adds a client portal at `portal.yeghnik.com`, built on the same app.
 
+> **Changed 2026-12-26: we sell systems for a one-time price, not subscriptions** (see "Business model" in
+> [STRATEGY.md](../STRATEGY.md)). What that means here:
+>
+> - "Package" now means a **system**: website or portal, CRM, WMS or ERP, each with a one-time "from" price.
+> - The only plan on the website is optional **hosting, from $10/month**. The Basic / Standard / Advanced support plans
+>   stay unpublished in the catalogue, for private offers.
+> - **Proposals, projects and invoices come first.** One-time sales depend on them.
+> - **Support requests, response timers and the client portal move from v2 to later**, until support plans are sold.
+> - The `care` project stage means "hosted by us". A project whose client hosts it goes from `handover` to `closed`.
+> - New for v1: track the 60-day bug-fix warranty per project (its end date), and which clients we host.
+
 ---
 
 ## 1. Why this exists
@@ -13,9 +24,9 @@ content. It lives at `admin.yeghnik.com`. Version 2 adds a client portal at `por
 |---|---|
 | Leads arrive by email, Telegram, phone and the site form, and some are answered late or never | One inbox, instant alerts, a visible "time to first reply" |
 | Prices on the website and in proposals can drift apart | One package catalogue feeds both |
-| The site promises Discovery → Pilot → Build → Handover → Care, but nothing tracks it | Projects follow exactly those stages |
+| The site promises Discovery → Pilot → Build → Handover → Hosting, but nothing tracks it | Projects follow exactly those stages |
 | The site promises "full source, docs, admin access, tested backups" at handover | A handover checklist that has to be complete before a project can close |
-| Care plans promise support levels, but nothing measures them | Support requests timed against each plan's response target |
+| Nothing shows which systems we host or are still under warranty | Hosting and warranty end dates on each project |
 | Payment is 30% / 40% / 30%, tracked by memory | Invoices created automatically from milestones |
 
 **Second goal: proof.** The admin is built with the same stack and the same standards YEGHNIK sells (React, FastAPI,
@@ -66,9 +77,9 @@ Access rules:
 |---|---|---|---|
 | Sales | Leads inbox, pipeline, alerts | Lead scoring, email templates | Proposal drafting from call notes (AI) |
 | Offer | Package catalogue, proposals + PDF | Proposal view tracking, e-signature | — |
-| Delivery | Clients, projects, milestones, handover checklist | Client portal, file storage | Team workload planning |
-| Money | Milestone invoices (manual "paid") | Overdue reminders, recurring care billing | Accounting integration |
-| Support | — | Support requests with response targets | Status page |
+| Delivery | Clients, projects, milestones, handover checklist, warranty dates | File storage | Client portal, team workload planning |
+| Money | Milestone invoices (manual "paid") | Overdue reminders, recurring hosting billing | Accounting integration |
+| Support | — | — | Support requests with response targets, status page |
 | Website | Content editor (3 languages), publish | Case study builder with images | A/B tests |
 | Insight | Home dashboard (5 numbers) | Margin per project, time tracking | Forecasts |
 | Platform | Login + 2FA, roles, audit log, backups, export | Notifications centre | Public API |
@@ -121,13 +132,13 @@ v1 is the six blocks in sections 4.1–4.6. Everything else waits until v1 is us
 **Purpose:** one source of truth for what we sell and at what price.
 
 **Catalogue entities**
-- **Package:** for example Business Digitization, Business Automation, Enterprise Systems.
+- **Package (a system sold for a one-time price):** website or portal, CRM, WMS, ERP.
   - Name, short description and feature list, in all three languages.
   - "From" price.
   - Default milestones.
   - Website flags: shown on site, highlighted ("Most chosen").
   - Sort order.
-- **Care plan:** Basic $75, Standard $150, Advanced $300 per month.
+- **Monthly plan:** Hosting from $10 (on the website); Basic $75, Standard $150, Advanced $300 support (unpublished).
   - Name and what's included, in all three languages.
   - Monthly price.
   - **Response target** in working hours, for example 48 / 24 / 8 (to confirm).
@@ -245,7 +256,7 @@ Five numbers, one screen, no chart junk:
 1. **Open pipeline:** total value of open leads and sent proposals, with count
 2. **Win rate:** won ÷ (won + lost), last 90 days
 3. **Median time to first reply:** last 30 days, target < 2 working hours
-4. **Monthly recurring revenue:** sum of active care plans
+4. **Monthly recurring revenue:** sum of active hosting and support plans
 5. **Overdue:** invoices overdue (amount), milestones overdue (count)
 
 Below the numbers: **"Needs attention"**, a single list of overdue next actions, late milestones, overdue invoices and
@@ -265,14 +276,14 @@ unanswered leads, each linking to the record.
 
 ## 7. Version 2 summary
 
-- **Client portal:** clients log in and see project stage, milestones (with "Accept" buttons), documents, invoices, and their handover checklist read-only. They can open support requests.
-- **Support requests**
+- **Client portal** *(moved to later)*: clients log in and see project stage, milestones (with "Accept" buttons), documents, invoices, and their handover checklist read-only. They can open support requests.
+- **Support requests** *(moved to later)*
   - Fields: priority, category, channel, care plan.
   - **Response and resolution timers** use the care plan's targets, with working hours set in Settings.
   - A breach alerts the project lead.
   - Monthly report per client: requests, response times, development hours used against hours included.
 - **Time tracking:** per project and milestone, to compare against the fixed price and see real margins.
-- **Recurring care billing and reminders:** reminders at 3 days before due, 3 days late and 10 days late.
+- **Recurring hosting billing and reminders:** reminders at 3 days before due, 3 days late and 10 days late.
 - **File storage:** contracts, designs and docs, per project, with client visibility on or off.
 
 ---
@@ -386,7 +397,7 @@ Each phase ends with a working demo, the same promise the website makes to clien
 ## 13. Open questions
 
 1. **Team:** how many people will use it at launch, and who answers leads?
-2. **Care plan response targets:** confirm 48 / 24 / 8 working hours for Basic / Standard / Advanced, and the working hours (for example Mon–Fri 10:00–19:00 Yerevan).
+2. **Support plan response targets** (only if these plans are sold): confirm 48 / 24 / 8 working hours for Basic / Standard / Advanced, and the working hours (for example Mon–Fri 10:00–19:00 Yerevan).
 3. **Currencies:** do clients pay in AMD by bank transfer only, or also USD/EUR? Do invoices need a legal entity's bank details per currency?
 4. **Accounting:** which system does the accountant use, and is a CSV export enough for v1?
 5. **Alerts channel:** Telegram bot, WhatsApp or email? Telegram is assumed.

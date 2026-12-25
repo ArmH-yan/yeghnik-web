@@ -1,21 +1,40 @@
 from sqlalchemy import select
 
 from app.db import SessionLocal
-from app.models import AuditLog
+from app.models import AuditLog, CarePlan, Package
+from app.seed import seed_catalogue
 
 
-def _pkg(client, slug="business-automation"):
+def _pkg(client, slug="crm"):
     return next(p for p in client.get("/api/catalogue/packages").json() if p["slug"] == slug)
 
 
 def test_seed_matches_the_website(owner):
     pkgs = owner.get("/api/catalogue/packages").json()
-    assert [p["price_from_cents"] for p in pkgs] == [500_00, 2_000_00, 8_000_00]
-    assert [p["is_highlighted"] for p in pkgs] == [False, True, False]
+    assert [p["price_from_cents"] for p in pkgs] == [500_00, 2_000_00, 2_000_00, 8_000_00]
     assert all(p["missing"] == [] for p in pkgs)
     plans = owner.get("/api/catalogue/care-plans").json()
-    assert [(p["price_month_cents"], p["response_target_h"]) for p in plans] == [(75_00, 48), (150_00, 24),
-                                                                                 (300_00, 8)]  # fmt: skip
+    assert [(p["slug"], p["price_month_cents"], p["is_published"]) for p in plans] == [
+        ("hosting", 10_00, True), ("basic", 75_00, False), ("standard", 150_00, False), ("advanced", 300_00, False),
+    ]  # fmt: skip
+
+
+def test_seed_moves_an_old_catalogue_to_the_new_offer_once(owner):
+    with SessionLocal() as db:
+        db.delete(db.scalar(select(CarePlan).where(CarePlan.slug == "hosting")))
+        db.scalar(select(CarePlan).where(CarePlan.slug == "basic")).is_published = True
+        db.add(Package(slug="business-automation", price_from_cents=2_000_00, is_published=True))
+        db.commit()
+        seed_catalogue(db)
+    assert "business-automation" not in [p["slug"] for p in owner.get("/api/catalogue/packages").json()]
+    plans = {p["slug"]: p for p in owner.get("/api/catalogue/care-plans").json()}
+    assert plans["hosting"]["is_published"] and not plans["basic"]["is_published"]
+    # The Owner's later choice survives another seed run
+    owner.patch(f"/api/catalogue/care-plans/{plans['basic']['id']}", json={"is_published": True})
+    with SessionLocal() as db:
+        assert seed_catalogue(db) == []
+    plans = {p["slug"]: p for p in owner.get("/api/catalogue/care-plans").json()}
+    assert plans["basic"]["is_published"]
 
 
 def test_price_change_is_audited(owner):
@@ -48,8 +67,8 @@ def test_public_content_needs_token_and_returns_language(anon):
     assert anon.get("/api/public/content").status_code == 401
     r = anon.get("/api/public/content", params={"lang": "hy"}, headers={"Authorization": "Bearer dev-content-token"})
     body = r.json()
-    assert body["packages"][0]["name"] == "Բիզնեսի թվայնացում"
-    assert [p["price_month_usd"] for p in body["care_plans"]] == [75, 150, 300]
+    assert body["packages"][0]["name"] == "Կայք կամ պորտալ"
+    assert [p["price_month_usd"] for p in body["care_plans"]] == [10]
     assert body["settings"]["contact"]["email"] == "contact@yeghnik.com"
 
 
@@ -72,7 +91,7 @@ def test_dashboard_numbers(sales):
     sales.post("/api/leads", json={"name": "A", "email": "a@example.com", "budget_range": "500_2k"})
     d = sales.get("/api/dashboard").json()
     assert d["open_pipeline"] == {"count": 1, "value_cents": 50_000}
-    assert d["mrr_cents"] is None  # arrives with care subscriptions
+    assert d["mrr_cents"] is None  # arrives with hosting subscriptions
 
 
 def test_users_owner_creates_with_temp_password(owner):

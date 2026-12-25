@@ -25,19 +25,19 @@ export default function Catalogue() {
     <>
       <PageHead eyebrow="04 — Offer" title="Catalogue" />
       <p className="muted lead-text">
-        One price list for the website and proposals. Prices are in USD. A package or plan can only be published when every language is filled in.
+        One price list for the website and proposals. Prices are in USD. Systems are sold for a one-time price; hosting is optional and monthly. A system or plan can only be published when every language is filled in.
         {!editable && ' Only the Owner can change it.'}
       </p>
       <Alert>{pkgs.error || plans.error || services.error || addOns.error}</Alert>
 
-      <h2 className="section-title">Packages</h2>
+      <h2 className="section-title">Systems (one-time price)</h2>
       <div className="stack">
         {pkgs.data?.map((p) => (
           <PackageEditor key={p.id} pkg={p} editable={editable} onSaved={(np) => pkgs.setData(pkgs.data!.map((x) => (x.id === np.id ? np : x)))} />
         ))}
       </div>
 
-      <h2 className="section-title">Care plans</h2>
+      <h2 className="section-title">Hosting and support (monthly)</h2>
       <div className="stack">
         {plans.data?.map((p) => (
           <CarePlanEditor key={p.id} plan={p} editable={editable} onSaved={(np) => plans.setData(plans.data!.map((x) => (x.id === np.id ? np : x)))} />
@@ -171,7 +171,7 @@ function PackageEditor({ pkg, editable, onSaved }: { pkg: Package; editable: boo
         </div>
         {editable && (
           <div className="row-end">
-            <button className="btn btn--gold">Save package</button>
+            <button className="btn btn--gold">Save system</button>
           </div>
         )}
       </fieldset>
@@ -245,7 +245,7 @@ function CarePlanEditor({ plan, editable, onSaved }: { plan: CarePlan; editable:
         </div>
         {editable && (
           <div className="row-end">
-            <button className="btn btn--gold">Save care plan</button>
+            <button className="btn btn--gold">Save plan</button>
           </div>
         )}
       </fieldset>

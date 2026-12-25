@@ -4,13 +4,30 @@
 
 ---
 
+## Business model (decided 2026-12-26)
+
+**We are not a SaaS.** We build a client's own system (CRM, WMS, ERP, portal) and sell it for a **one-time price**. The
+client owns the code. If they want, **we host it for a small monthly fee, from $10**; otherwise it runs on their server.
+
+| | What it is | What it isn't |
+|---|---|---|
+| **System: one-time price** | Discovery, build, handover, training, 60-day bug-fix warranty | A licence, a per-user fee |
+| **Hosting: from $10/mo, optional** | Server space, SSL, daily backups, uptime monitoring, security updates | Support hours, new features, training, data changes. These are quoted separately |
+
+- $10 only works for small systems that share a server. Quote larger ones by what the server costs.
+- One-time sales mean finding new clients every month. The old support plans ($75 / $150 / $300) are off the website but
+  stay in the admin catalogue, to offer larger clients privately.
+- All prices and the 60-day warranty are placeholders until the founders confirm them.
+
+---
+
 ## 0. The brief, condensed
 
 | | |
 |---|---|
 | **What Yeghnik is** | A custom business software studio, based in Armenia. It builds operations systems (WMS/inventory, CRM, ERP modules), automation and integrations, dashboards, and web portals. |
 | **Who buys** | Mostly B2B: SMEs that have outgrown Excel, WhatsApp and paper. First targets are wholesale/distribution and construction, then manufacturing, retail and logistics. Some B2C and smaller clients (websites, e-commerce). |
-| **Promise** | Budget-friendly, fast, and able to build whatever the business problem needs. Sold as clear packages. |
+| **Promise** | Budget-friendly, fast, and able to build whatever the business problem needs. Sold for a one-time price, with optional low-cost hosting. |
 | **Feel** | Technical and serious, with a little luxury. |
 | **Markets** | Armenia first, then Georgia/UAE, then the EU/UK. The site is English-first with Armenian and Russian versions. |
 | **Brand assets** | Antler-Y mark. Graphite `#12161C`, Paper `#EDEBE6`, Signal Gold `#E8B84A`, Dark Gold `#B8860B`. Space Grotesk 600 and JetBrains Mono. |
@@ -25,7 +42,7 @@
 You said "everything, let's discuss later". The site still needs **one** main button, or every button becomes noise.
 
 - **Primary CTA:** `Book a 30-min discovery call` (call-first B2B selling, as in the business plan)
-- **Secondary CTA:** `See packages & prices`
+- **Secondary CTA:** `See systems & prices`
 - **Tertiary, low commitment:** `Try the live demo` (the WMS demo)
 
 Everything else, such as WhatsApp/Telegram, email and the brief form, is a contact *method*, not a competing CTA.
@@ -45,7 +62,7 @@ Everything else, such as WhatsApp/Telegram, email and the brief form, is a conta
    #web               Websites, e-commerce & portals
 /work                 Case studies (index)
 /work/[slug]          Case study detail — WMS, Construction Ops, CRM
-/pricing              Packages + Care plans
+/pricing              Systems (one-time price) + optional hosting
 /process              How we work
 /about                Studio, people, the name
 /start                Start a project (brief form + call booking)
@@ -66,8 +83,8 @@ Keep it to five words. Don't use dropdown mega-menus for a seven-page site.
 | 03 | **"Sound familiar?"** | The visitor recognises their own problem | 4–6 symptoms: *"Stock in Excel doesn't match the shelf." "Orders arrive on WhatsApp and get lost." "You find out about problems at month-end."* |
 | 04 | **What we build** | Services as outcomes | 4 tiles (Operations · Automation · Data · Web). Each has a one-line outcome, 3 examples and a link. |
 | 05 | **Featured work** | Show real software | 1 large case (WMS) + 2 smaller ones. Real screenshots, labelled `DEMO PROJECT` until real clients exist. |
-| 06 | **How we work** | Remove fear of the unknown | 5 steps: Discovery → Pilot → Build → Handover → Care, with duration and deliverable per step. |
-| 07 | **Packages preview** | Price anchor | 3 packages with "from" prices → `/pricing` |
+| 06 | **How we work** | Remove fear of the unknown | 5 steps: Discovery → Pilot → Build → Handover → Hosting (optional), with duration and deliverable per step. |
+| 07 | **Pricing preview** | Price anchor | 4 systems with "from" prices, plus hosting → `/pricing` |
 | 08 | **What you get at handover** | Trust, and what other agencies hide | Code ownership, documentation, admin access, backups, training. |
 | 09 | **Live demo** | Low-commitment conversion | "Click around a real warehouse system." Demo login button. |
 | 10 | **FAQ** | Handle objections | Cost, timeline, ownership, "what if you disappear", support, language |
@@ -77,13 +94,14 @@ Keep it to five words. Don't use dropdown mega-menus for a seven-page site.
 ### Pricing page: structure
 
 ```
-01  Business Digitization     from $500     — website/portal, basic database, forms, simple reports
-02  Business Automation       from $2,000   — custom management app, workflows, integrations,
-    ★ most chosen                              permissions, dashboards
-03  Enterprise Systems        from $8,000   — multi-module ERP, multi-location, migration,
-                                               advanced integrations
+01  Website or portal         from $500     one-time
+02  CRM                       from $2,000   one-time
+03  Warehouse (WMS)           from $2,000   one-time
+04  ERP                       from $8,000   one-time
+    Something else            fixed quote after a call
 ──────────────────────────────────────────────
-Care plans (after launch)     Basic $75/mo · Standard $150/mo · Advanced $300/mo
+After launch                  We host it, from $10/mo · You host it, $0/mo
+Bug-fix warranty              60 days, included with every system
 Discovery (complex projects)  fixed fee, credited against the build if you proceed
 Payment terms                 30% start · 40% milestone · 30% acceptance
 ```
@@ -106,7 +124,7 @@ Demo projects say **Demo project** at the top. Never invent clients or results.
 5. **A live, clickable demo.** Most agencies show screenshots. A working WMS demo with a "log in as demo user" button proves you build real systems.
 6. **"When we're not the right fit."** For example: *"If you need a 3-page site by Friday, a template builder is cheaper."* Honest disqualification reads as senior and premium.
 7. **Architecture diagrams in case studies.** Simple box-and-line diagrams drawn in the brand's 45° style. B2B technical buyers trust this more than mockups.
-8. **Care plans as a product.** Templates end at "launch". Showing post-launch support answers the SME's biggest fear: *"What happens when it breaks?"*
+8. **What happens after launch.** Templates end at "launch". A bug-fix warranty and a cheap hosting option answer the SME's biggest fear: *"What happens when it breaks?"*
 9. **The name story, kept small.** One line in the footer and a short block on About: *Եղնիկ (yeghnik) — Armenian for "doe". Antlers branch like systems: many processes, one structure.* It makes the name memorable without taking over the brand.
 10. **An "If we disappear" FAQ.** Answer: you own the code, it's documented, and it runs on standard open technology any developer can maintain. Nobody else answers this, and every SME owner wonders it.
 
@@ -128,10 +146,10 @@ Desktop 1440×900 and mobile 390×844. Everything below must be visible **withou
 │  actually works.                                │  (stock movements     │──┼─ bleeds off
 │                                                 │   table + chart)      │  │  right edge
 │  Custom systems, automation and integrations    └───────────────────────┘  │
-│  for growing companies. Fixed packages,                                    │
+│  for growing companies. Pay once,                                          │
 │  first working module in weeks.                                            │
 │                                                                           │
-│  [ Book a 30-min call → ]   See packages & prices                          │
+│  [ Book a 30-min call → ]   See systems & prices                           │
 │                                                                           │
 │  ─────────────────────────────────────────────────────────────────────    │
 │  REACT · FASTAPI · POSTGRESQL   │   YOU OWN THE CODE   │   EN / HY / RU     │
@@ -141,7 +159,7 @@ Desktop 1440×900 and mobile 390×844. Everything below must be visible **withou
 **Must be above the fold:**
 - The descriptor *Business Software & Systems*. It solves the "Yeghnik doesn't sound like IT" problem.
 - An outcome headline of 8 words or fewer, written about *their* business, not about you.
-- A sub-line that carries the three promises: **custom** ("anything"), **packages** ("budget"), **weeks** ("fast").
+- A sub-line that carries the three promises: **custom** ("anything"), **pay once** ("budget"), **weeks** ("fast").
 - One primary button and one text link.
 - **Real product UI.** Not an illustration, not a stock photo, not a 3D blob.
 - The proof strip.
@@ -220,7 +238,7 @@ For Yeghnik the risk is doubled: a **software** company that shows illustrations
 | WMS demo: clean screenshots ×6, 60-sec workflow video, demo login | polish existing app | founder |
 | Construction Ops: screenshots + architecture diagram | document existing work | founder |
 | CRM demo: screenshots | build/polish | team |
-| Final package prices and real delivery durations | decide | founder |
+| Final system and hosting prices, and real delivery durations | decide | founder |
 | Team photos (real, same light, same background) | shoot | — |
 | Copy in EN, then HY + RU translation | write EN first | — |
 | Domain, business email, call booking tool (Cal.com / Calendly) | set up | — |
@@ -230,6 +248,6 @@ For Yeghnik the risk is doubled: a **software** company that shows illustrations
 ## 7. Open decisions
 
 1. **Primary CTA:** confirm *Book a 30-min discovery call*. The alternative is a *Project brief form*, which suits international, async clients better.
-2. **Prices:** publish "from" prices (recommended), or show package contents without prices?
+2. **Prices:** "from" prices are published. The amounts still need the founders' confirmation.
 3. **Build stack for the site itself:** a static site (Astro/Next.js) is recommended for speed and i18n. A CMS only if non-developers will edit content.
 4. **Domain:** yeghnik.com / yeghnik.am / yeghnik.works.

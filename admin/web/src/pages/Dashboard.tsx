@@ -30,7 +30,7 @@ export default function Dashboard() {
               sub={`target < ${target} working h`}
               tone={hours == null ? undefined : hours <= target ? 'good' : 'bad'}
             />
-            <Tile label="Monthly recurring" value="—" sub="with care subscriptions (phase 2)" muted />
+            <Tile label="Monthly recurring" value="—" sub="with hosting subscriptions (not built yet)" muted />
             <Tile label="Overdue" value="—" sub="with invoices and milestones (phases 3–4)" muted />
           </section>
 

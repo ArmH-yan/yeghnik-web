@@ -237,7 +237,7 @@ const d = t(lang);
     </div>
   </section>
 
-  <!-- ───────────── 05 PACKAGES ───────────── -->
+  <!-- ───────────── 05 PRICING ───────────── -->
   <section class="section" id="pricing">
     <div class="wrap">
       <div class="center-head reveal">
@@ -247,34 +247,34 @@ const d = t(lang);
       </div>
 
       <div class="pkgs">
-        {d.packages.items.map((p, i) => (
-          <article class:list={['pkg card reveal', { 'pkg--hl': i === 1 }]}>
-            <div class="pkg__top">
-              <span class="mono pkg__n">{p.n}</span>
-              {i === 1 && <span class="pkg__badge mono">{d.packages.popular}</span>}
-            </div>
+        {d.packages.items.map((p) => (
+          <article class="pkg card reveal">
+            <span class="mono pkg__n">{p.n}</span>
             <h3 class="pkg__name serif">{p.name}</h3>
             <p class="pkg__price"><span class="mono pkg__from">{d.packages.from}</span><span class="serif">{p.price}</span></p>
             <p class="pkg__for">{p.for}</p>
             <ul class="list-nodes pkg__list">
               {p.features.map((f) => <li><span class="node"></span>{f}</li>)}
             </ul>
-            <a class:list={['btn', i === 1 ? 'btn--gold' : 'btn--ghost', 'pkg__cta']} href={site.bookingUrl}>{d.packages.cta}</a>
+            <a class="btn btn--ghost pkg__cta" href="#contact">{d.packages.cta}</a>
           </article>
         ))}
       </div>
 
+      <p class="pkgs__other reveal">{d.packages.other}</p>
+
       <div class="care card reveal">
-        <h3 class="care__t serif">{d.packages.care.title}</h3>
+        <h3 class="care__t serif"><Rich text={d.packages.hosting.title} /></h3>
         <ul class="care__plans">
-          {d.packages.care.plans.map((c) => (
+          {d.packages.hosting.options.map((c) => (
             <li>
               <span class="care__name">{c.name}</span>
-              <span class="care__price serif">{c.price}<small class="mono">{c.per}</small></span>
+              <span class="care__price serif">{c.from && <span class="mono pkg__from">{c.from} </span>}{c.price}<small class="mono">{c.per}</small></span>
               <span class="muted">{c.body}</span>
             </li>
           ))}
         </ul>
+        <p class="care__note muted">{d.packages.hosting.note}</p>
         <p class="care__terms mono">{d.packages.terms}</p>
       </div>
     </div>
@@ -570,35 +570,34 @@ const d = t(lang);
   }
 
   /* PACKAGES */
-  .pkgs { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gutter); align-items: stretch; }
-  .pkg { display: flex; flex-direction: column; gap: var(--s-2); padding: var(--s-4); }
-  .pkg--hl { border-color: rgba(232, 184, 74, 0.55); background: linear-gradient(180deg, rgba(232, 184, 74, 0.07), var(--graphite) 45%); }
-  .pkg__top { display: flex; justify-content: space-between; align-items: center; min-height: 26px; }
+  .pkgs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); align-items: stretch; }
+  .pkg { display: flex; flex-direction: column; gap: var(--s-2); padding: var(--s-3); }
   .pkg__n { font-size: var(--t-xs); letter-spacing: 0.1em; color: var(--gold); }
-  .pkg__badge { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink); background: var(--gold); padding: 5px 10px; border-radius: 2px; }
   .pkg__name { font-size: 1.6rem; letter-spacing: -0.015em; line-height: 1.2; }
   .pkg__price { display: flex; align-items: baseline; gap: 10px; }
   .pkg__price .serif { font-size: 3rem; letter-spacing: -0.03em; line-height: 1.1; }
   .pkg__from { font-size: var(--t-xs); letter-spacing: 0.14em; text-transform: uppercase; color: var(--slate); }
   .pkg__for { color: var(--slate); font-size: var(--t-sm); min-height: 3em; }
-  .pkg__list { display: grid; gap: 10px; padding: var(--s-3) 0; border-top: 1px solid var(--line-dark); font-size: var(--t-sm); flex: 1; }
+  .pkg__list { display: grid; align-content: start; gap: 10px; padding: var(--s-3) 0; border-top: 1px solid var(--line-dark); font-size: var(--t-sm); flex: 1; }
   .pkg__cta { justify-content: center; }
 
   .care { margin-top: var(--gutter); padding: var(--s-4); display: grid; grid-template-columns: 3fr 9fr; gap: var(--s-3) var(--gutter); }
   .care__t { font-size: 1.5rem; line-height: 1.2; }
   .care__plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gutter); }
-  .care__plans li { display: grid; gap: 4px; }
+  .care__plans li { display: grid; gap: 4px; align-content: start; }
   .care__name { font-weight: 600; }
   .care__price { font-size: 2rem; }
   .care__price small { font-size: var(--t-xs); color: var(--slate); margin-left: 4px; }
   .care__plans .muted { font-size: var(--t-sm); }
+  .pkgs__other { margin-top: var(--s-3); text-align: center; color: var(--slate); }
+  .care__note { grid-column: 2; font-size: var(--t-sm); max-width: 62em; }
   .care__terms { grid-column: 2; font-size: var(--t-xs); letter-spacing: 0.08em; color: var(--slate); }
   @media (max-width: 1040px) {
-    .pkgs { grid-template-columns: 1fr; max-width: 560px; margin: 0 auto; }
+    .pkgs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .care { grid-template-columns: 1fr; }
-    .care__terms { grid-column: 1; }
+    .care__note, .care__terms { grid-column: 1; }
   }
-  @media (max-width: 640px) { .care__plans { grid-template-columns: 1fr; gap: var(--s-3); } .pkg, .care { padding: var(--s-3); } }
+  @media (max-width: 640px) { .pkgs, .care__plans { grid-template-columns: 1fr; gap: var(--s-3); } .care { padding: var(--s-3); } .pkg__for { min-height: 0; } }
 
   /* HANDOVER + DEMO */
   .handover { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line-dark); }
